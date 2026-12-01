@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/'],
     },
-    sitemap: 'https://nexorapos.io/sitemap.xml',
+    sitemap: 'https://nexora-pos-tau.vercel.app/sitemap.xml',
   };
 }
