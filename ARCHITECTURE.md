@@ -84,8 +84,9 @@ NEXORA POS uses a multi-table schema in browser IndexedDB, ensuring zero-latency
 
 ---
 
-## 4. Security & Compliance Model
+## 4. Security, Trust & Offline-First Compliance
 
-1. **Role-Based Access Control (RBAC)**: Supports `OWNER`, `MANAGER`, `SUPERVISOR`, `CASHIER`, and `STOCK_OPERATOR` roles with granular permission checks.
-2. **Offline-First Security**: PIN-based authentication verified locally with secure session stores.
-3. **Fiscal Verification**: Digital receipts contain cryptographically signed verification URLs and timestamps for customer assurance.
+1. **Role-Based Access Control (RBAC)**: Supports `OWNER`, `MANAGER`, `CASHIER`, and `KITCHEN` roles with PINs securely hashed using PBKDF2-SHA256 via WebCrypto. Terminal startup begins logged out with a secure PIN entry gate.
+2. **Device-Local Offline-First Resilience**: All sales, inventory ledgers, and cash movements reside in browser IndexedDB via Dexie (`nexora_pos_db`). Outbox records serve as a device-local audit trail and are clearly marked as stored on the local device.
+3. **Cryptographic Receipt Integrity**: ESC/POS thermal receipts and digital QR verification codes embed SHA-256 integrity signatures (`receiptHash.ts`). The public `/verify` page recomputes and validates the signature against the local store ledger.
+4. **Hardened HTTP Headers & API Protection**: Enforces Content Security Policy (CSP), X-Frame-Options (`DENY`), X-Content-Type-Options (`nosniff`), and Permissions-Policy in `next.config.ts`. Gemini AI endpoints enforce strict origin checks and per-client rate limiting.
