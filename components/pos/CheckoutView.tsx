@@ -545,6 +545,9 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
 
   return (
     <div className="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+      {/* Document heading for the checkout terminal (brand mark carries the visible title) */}
+      <h1 className="sr-only">Checkout Terminal</h1>
+
       {/* Mobile Sub-Navigation Header: Catalog vs Cart */}
       <div className="lg:hidden bg-slate-900 border-b border-slate-800 p-2 flex items-center gap-2 shrink-0">
         <button
@@ -593,9 +596,13 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
           <div className="flex items-center gap-2">
             {/* Search Input */}
             <div className="relative flex-1">
+              <label htmlFor="checkout-product-search" className="sr-only">
+                Search products by name, SKU, or brand
+              </label>
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <input
                 ref={searchInputRef}
+                id="checkout-product-search"
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
