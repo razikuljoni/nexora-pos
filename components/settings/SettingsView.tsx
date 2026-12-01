@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import {
   Settings,
   Building,
-  Store,
   Coffee,
   ShoppingBag,
   Users,
@@ -12,14 +11,13 @@ import {
   RefreshCw,
   Sliders,
   Check,
-  Shield,
-  Volume2,
-  VolumeX,
-  ShieldCheck,
   Download,
   Lock,
   FileCheck,
+<<<<<<< HEAD
   Archive,
+=======
+>>>>>>> main
   Wifi,
   WifiOff,
 } from 'lucide-react';
@@ -48,14 +46,14 @@ interface SettingsViewProps {
 export const SettingsView: React.FC<SettingsViewProps> = ({
   locations,
   currentLocation,
-  registers,
-  currentRegister,
+  registers: _registers,
+  currentRegister: _currentRegister,
   users,
   currentUser,
   businessMode,
   onSetBusinessMode,
   onSwitchLocation,
-  onSwitchRegister,
+  onSwitchRegister: _onSwitchRegister,
   onSwitchUser,
   onRefreshData,
 }) => {
@@ -139,50 +137,50 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
   return (
     <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6 bg-slate-950 text-slate-100">
-      {/* Header */}
+      {/* Top Header */}
       <div className="border-b border-slate-800 pb-5">
         <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2.5">
           <Settings className="w-6 h-6 text-sky-400" />
-          Terminal & Business Settings
+          Terminal Settings & Environment
         </h1>
         <p className="text-xs text-slate-400 mt-1">
-          Configure operating profile, multi-location register assignments, staff roles, and offline storage.
+          Configure business operating modes, store locations, staff cashiers, secure database backups, and hardware printers.
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4 sm:gap-6 w-full max-w-5xl">
-        {/* Operating Profile Mode */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl">
+        {/* Business Mode (Retail vs Café QSR) */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
               <Sliders className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white">Business Operating Profile</h2>
-              <p className="text-xs text-slate-400">Tailors checkout workflows & catalog layouts</p>
+              <h2 className="text-sm font-bold text-white">Business Operating Mode</h2>
+              <p className="text-xs text-slate-400">Optimizes POS terminal layout and workflows</p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div className="grid grid-cols-2 gap-3 pt-1">
             <button
               onClick={() => {
                 sound.playClick();
                 onSetBusinessMode('RETAIL');
               }}
-              className={`p-4 rounded-xl border text-left flex flex-col justify-between transition ${
+              className={`p-3.5 rounded-xl border text-left flex flex-col justify-between transition ${
                 businessMode === 'RETAIL'
-                  ? 'bg-sky-500/15 border-sky-500 text-white shadow-sm'
+                  ? 'bg-purple-500/15 border-purple-500 text-white shadow-md'
                   : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-850'
               }`}
             >
-              <div className="flex items-center justify-between mb-2">
-                <ShoppingBag className="w-5 h-5 text-sky-400" />
-                {businessMode === 'RETAIL' && <Check className="w-4 h-4 text-sky-400" />}
+              <div className="flex items-center justify-between mb-3">
+                <ShoppingBag className={`w-5 h-5 ${businessMode === 'RETAIL' ? 'text-purple-400' : 'text-slate-500'}`} />
+                {businessMode === 'RETAIL' && <Check className="w-4 h-4 text-purple-400" />}
               </div>
-              <div className="font-bold text-xs text-white">Retail Mode</div>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Optimized for high-density barcode scanning, SKU lookups, merchandise, and retail inventory.
-              </p>
+              <div>
+                <div className="font-bold text-xs text-white">Retail High-Speed</div>
+                <div className="text-[10px] text-slate-400 mt-0.5">Barcode scanning & SKU grids</div>
+              </div>
             </button>
 
             <button
@@ -190,33 +188,33 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 sound.playClick();
                 onSetBusinessMode('CAFE');
               }}
-              className={`p-4 rounded-xl border text-left flex flex-col justify-between transition ${
+              className={`p-3.5 rounded-xl border text-left flex flex-col justify-between transition ${
                 businessMode === 'CAFE'
-                  ? 'bg-purple-500/15 border-purple-500 text-white shadow-sm'
+                  ? 'bg-purple-500/15 border-purple-500 text-white shadow-md'
                   : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-850'
               }`}
             >
-              <div className="flex items-center justify-between mb-2">
-                <Coffee className="w-5 h-5 text-purple-400" />
+              <div className="flex items-center justify-between mb-3">
+                <Coffee className={`w-5 h-5 ${businessMode === 'CAFE' ? 'text-purple-400' : 'text-slate-500'}`} />
                 {businessMode === 'CAFE' && <Check className="w-4 h-4 text-purple-400" />}
               </div>
-              <div className="font-bold text-xs text-white">Café / QSR Mode</div>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Touch-first barista modifiers (milk, syrups, temperature), table assignment, and kitchen prep notes.
-              </p>
+              <div>
+                <div className="font-bold text-xs text-white">Café / QSR</div>
+                <div className="text-[10px] text-slate-400 mt-0.5">Modifiers, tables & KDS tickets</div>
+              </div>
             </button>
           </div>
         </div>
 
-        {/* Multi-Location Switcher */}
+        {/* Store Location Selector */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               <Building className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white">Location & Store Assignment</h2>
-              <p className="text-xs text-slate-400">Current store terminal: {currentLocation.name}</p>
+              <h2 className="text-sm font-bold text-white">Active Store Location</h2>
+              <p className="text-xs text-slate-400">Determines inventory scope and local tax rates</p>
             </div>
           </div>
 
@@ -238,7 +236,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 >
                   <div>
                     <div className="font-bold text-xs text-white">{loc.name}</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{loc.address}</div>
+                    <div className="text-[10px] text-slate-400 mt-0.5">{loc.address}</div>
                   </div>
                   <div className="text-right text-[11px] font-mono">
                     <span className="text-slate-400">Tax: {(loc.taxRate * 100).toFixed(2)}%</span>
@@ -349,7 +347,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Storage target:</span>
               <span className="font-mono text-slate-300 flex items-center gap-1">
+<<<<<<< HEAD
                 <Database className="w-3.5 h-3.5 text-slate-400" />
+=======
+                <Database className="w-3.5 h-3.5 text-slate-500" />
+>>>>>>> main
                 This device (IndexedDB)
               </span>
             </div>
@@ -368,7 +370,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-              <ShieldCheck className="w-5 h-5" />
+              <FileCheck className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-sm font-bold text-white flex items-center gap-2">
@@ -395,18 +397,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Last Off-Site Archive:</span>
               <span className="font-mono text-slate-300">
-                {lastBackupDate
-                  ? new Date(lastBackupDate).toLocaleDateString() +
-                    ' ' +
-                    new Date(lastBackupDate).toLocaleTimeString([], {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })
-                  : 'No archives created yet'}
+                {lastBackupDate ? new Date(lastBackupDate).toLocaleString() : 'Never'}
               </span>
             </div>
           </div>
 
+<<<<<<< HEAD
           <div className="space-y-2 pt-1">
             <button
               id="btn-open-export-archive-modal"
@@ -431,9 +427,22 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               Verify / Decrypt Existing Backup
             </button>
           </div>
+=======
+          <button
+            id="btn-open-export-archive-modal"
+            onClick={() => {
+              sound.playClick();
+              setIsExportModalOpen(true);
+            }}
+            className="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-md shadow-sky-950"
+          >
+            <Download className="w-4 h-4" />
+            Export Encrypted Archive (.nexo)
+          </button>
+>>>>>>> main
         </div>
 
-        {/* Local IndexedDB Diagnostics & Reset */}
+        {/* Offline Storage & Demo Seed */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20">
@@ -485,13 +494,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </div>
 
-      {/* Export Data Archive Modal */}
       <ExportArchiveModal
         isOpen={isExportModalOpen}
-        onClose={() => setIsExportModalOpen(false)}
+        onClose={() => {
+          setIsExportModalOpen(false);
+          if (typeof window !== 'undefined') {
+            setLastBackupDate(localStorage.getItem('nexora_last_backup_at'));
+          }
+        }}
         currentUser={currentUser}
         allUsers={users}
-        onBackupExported={() => setLastBackupDate(new Date().toISOString())}
       />
     </div>
   );

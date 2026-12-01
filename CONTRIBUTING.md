@@ -7,20 +7,20 @@ Thank you for your interest in contributing to NEXORA POS! We welcome bug report
 ## 1. Development Workflow
 
 ### Prerequisites
-- Node.js 20+ (LTS)
-- npm or bun
+- Node.js 24+ (LTS)
+- pnpm (pnpm-lock.yaml is the single source of truth for dependencies)
 
 ### Local Setup
 ```bash
 # 1. Clone repository
-git clone https://github.com/your-org/nexora-pos.git
+git clone https://github.com/razikuljoni/nexora-pos.git
 cd nexora-pos
 
-# 2. Install dependencies
-npm install
+# 2. Install dependencies with pnpm
+pnpm install
 
 # 3. Start development server
-npm run dev
+pnpm dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
@@ -32,13 +32,13 @@ Before committing your changes, ensure that all linting and type checks pass:
 
 ```bash
 # Run ESLint
-npm run lint
+pnpm lint
 
 # Check TypeScript compiler errors
 npx tsc --noEmit
 
 # Run production build
-npm run build
+pnpm build
 ```
 
 ### Conventions
