@@ -21,6 +21,7 @@ import type {
   SyncCommand,
   KitchenTicket,
   PrintJob,
+  AppStateRecord,
 } from './types';
 
 export class NexoraDatabase extends Dexie {
@@ -44,6 +45,7 @@ export class NexoraDatabase extends Dexie {
   syncOutbox!: Table<SyncCommand, string>;
   kitchenTickets!: Table<KitchenTicket, string>;
   printJobs!: Table<PrintJob, string>;
+  appState!: Table<AppStateRecord, string>;
 
   constructor() {
     super('nexora_pos_db');
@@ -72,6 +74,10 @@ export class NexoraDatabase extends Dexie {
 
     this.version(2).stores({
       printJobs: 'id, type, status, createdAt, targetId',
+    });
+
+    this.version(3).stores({
+      appState: 'id',
     });
   }
 }
