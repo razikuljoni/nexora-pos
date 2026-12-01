@@ -14,10 +14,12 @@ import {
   Download,
   Lock,
   FileCheck,
+<<<<<<< HEAD
+=======
+  Archive,
+>>>>>>> c38c598 (feat: remove fake sync — label data as device-local, show real SW status)
   Wifi,
   WifiOff,
-  Clock,
-  CheckCircle2,
 } from 'lucide-react';
 import type { Location, Register, User as StaffUser, BusinessMode } from '@/lib/types';
 import { seedDatabase } from '@/lib/mockData';
@@ -470,8 +472,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             setLastBackupDate(localStorage.getItem('nexora_last_backup_at'));
           }
         }}
-        currentLocation={currentLocation}
         currentUser={currentUser}
+        allUsers={users}
       />
     </div>
   );
