@@ -124,10 +124,13 @@ export async function completeSale(input: CompleteSaleInput): Promise<Sale> {
     // 1. Commit Sale
     await db.sales.add(sale);
 
-    // 2. Decrement stock & append Inventory movements
+    // 2. Check availability & decrement stock
     for (const item of input.items) {
       const product = await db.products.get(item.productId);
       if (product) {
+        if ((product.stockQuantity || 0) < item.quantity) {
+          throw new Error(`Insufficient stock for "${product.name}". Available: ${product.stockQuantity}, Requested: ${item.quantity}`);
+        }
         const newQty = (product.stockQuantity || 0) - item.quantity;
         await db.products.update(product.id, { stockQuantity: newQty });
 
