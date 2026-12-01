@@ -62,7 +62,7 @@ export const INITIAL_USERS: User[] = [
     name: 'Elena Vance',
     email: 'elena@nexora.io',
     role: 'OWNER',
-    pin: '1234',
+    pin: 'pbkdf2$100000$6e65786f72613a7573725f6f776e6572$015d1489b35a1d29055243c7f5587cc14ca79652e074e1696f6b3d62c18efc8d',
     permissions: [
       'sales.create',
       'sales.void',
@@ -88,7 +88,7 @@ export const INITIAL_USERS: User[] = [
     name: 'Marcus Cole',
     email: 'marcus@nexora.io',
     role: 'MANAGER',
-    pin: '2233',
+    pin: 'pbkdf2$100000$6e65786f72613a7573725f6d616e61676572$6e82390ae8262e2a564d627c78f664c2932c888dd17373271b6f6ab2346642d3',
     permissions: [
       'sales.create',
       'sales.void',
@@ -111,7 +111,7 @@ export const INITIAL_USERS: User[] = [
     name: 'Sarah Chen',
     email: 'sarah@nexora.io',
     role: 'CASHIER',
-    pin: '1111',
+    pin: 'pbkdf2$100000$6e65786f72613a7573725f63617368696572$b8c7d4218a31f315931ad4422538531fca48a40550c67e0a82b9c4f9ff641c01',
     permissions: [
       'sales.create',
       'sales.discount.apply',
@@ -124,7 +124,7 @@ export const INITIAL_USERS: User[] = [
     name: 'Dante Diaz',
     email: 'dante@nexora.io',
     role: 'KITCHEN',
-    pin: '5555',
+    pin: 'pbkdf2$100000$6e65786f72613a7573725f6b69746368656e$dc16f193746084afdb912e58b6ce3a898b44072970b48bd23c0adc8a393f7056',
     permissions: ['kds.manage'],
   },
 ];

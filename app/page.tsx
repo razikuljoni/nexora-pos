@@ -26,6 +26,7 @@ import { seedDatabase, INITIAL_LOCATIONS, INITIAL_REGISTERS, INITIAL_USERS } fro
 import { sound } from '@/lib/audio';
 import { syncEngine, syncOutbox } from '@/lib/services/syncService';
 import { loadAppState, saveAppState } from '@/lib/services/persistenceService';
+import { verifyPin, hashPin } from '@/lib/services/pinAuth';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { motion, AnimatePresence } from 'motion/react';
 import type {
@@ -66,7 +67,9 @@ export default function NexoraPOSApp() {
   const [registers, setRegisters] = useState<Register[]>(INITIAL_REGISTERS);
   const [currentRegister, setCurrentRegister] = useState<Register>(INITIAL_REGISTERS[0]);
   const [users, setUsers] = useState<StaffUser[]>(INITIAL_USERS);
-  const [currentUser, setCurrentUser] = useState<StaffUser>(INITIAL_USERS[0]);
+  // Terminal starts logged out — no default OWNER session on load
+  const [currentUser, setCurrentUser] = useState<StaffUser | null>(null);
+  const [lastCashierId, setLastCashierId] = useState<string | null>(null);
   const [customers, setCustomers] = useState<Customer[]>([]);
 
   // Operational State
@@ -99,28 +102,35 @@ export default function NexoraPOSApp() {
 
   const handleSwitchUser = useCallback(
     (user: StaffUser) => {
-      if (user.id === currentUser.id) return;
+      if (user.id === currentUser?.id) return;
       sound.playClick();
       setPinSwitchTarget(user);
       setPinInput('');
       setPinError(null);
     },
-    [currentUser.id]
+    [currentUser?.id]
   );
 
-  const handlePinSubmit = (e: React.FormEvent) => {
+  const handlePinSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!pinSwitchTarget) return;
-    if (pinInput === pinSwitchTarget.pin) {
-      setCurrentUser(pinSwitchTarget);
-      sound.playSuccess();
-      showToast(`Active cashier: ${pinSwitchTarget.name} (${pinSwitchTarget.role})`);
-      setPinSwitchTarget(null);
-      setPinInput('');
-      setPinError(null);
-    } else {
+    try {
+      const ok = await verifyPin(pinInput, pinSwitchTarget.pin);
+      if (ok) {
+        setCurrentUser(pinSwitchTarget);
+        setLastCashierId(pinSwitchTarget.id);
+        sound.playSuccess();
+        showToast(`Active cashier: ${pinSwitchTarget.name} (${pinSwitchTarget.role})`);
+        setPinSwitchTarget(null);
+        setPinInput('');
+        setPinError(null);
+      } else {
+        sound.playError();
+        setPinError('Incorrect PIN. Access denied.');
+      }
+    } catch (err) {
       sound.playError();
-      setPinError('Incorrect PIN. Access denied.');
+      setPinError(err instanceof Error ? err.message : 'PIN verification unavailable.');
     }
   };
 
@@ -136,14 +146,16 @@ export default function NexoraPOSApp() {
     (async () => {
       const saved = await loadAppState<{
         businessMode: BusinessMode;
-        currentUser: StaffUser;
+        lastCashierId?: string;
         currentLocation: Location;
         currentRegister: Register;
       }>('app_settings');
       if (ignore) return;
       if (saved) {
         if (saved.businessMode) setBusinessMode(saved.businessMode);
-        if (saved.currentUser) setCurrentUser(saved.currentUser);
+        // Restores the last active cashier as the login preselection only —
+        // the terminal still starts logged out (PIN required).
+        if (saved.lastCashierId) setLastCashierId(saved.lastCashierId);
         if (saved.currentLocation) setCurrentLocation(saved.currentLocation);
         if (saved.currentRegister) setCurrentRegister(saved.currentRegister);
       }
@@ -156,8 +168,13 @@ export default function NexoraPOSApp() {
 
   useEffect(() => {
     if (!settingsHydratedRef.current) return;
-    saveAppState('app_settings', { businessMode, currentUser, currentLocation, currentRegister });
-  }, [businessMode, currentUser, currentLocation, currentRegister]);
+    saveAppState('app_settings', {
+      businessMode,
+      lastCashierId: currentUser?.id ?? lastCashierId,
+      currentLocation,
+      currentRegister,
+    });
+  }, [businessMode, currentUser, lastCashierId, currentLocation, currentRegister]);
 
   // Load / Refresh Data from IndexedDB
   const refreshData = useCallback(async () => {
@@ -209,7 +226,27 @@ export default function NexoraPOSApp() {
       setCategories(cats);
       if (locs.length > 0) setLocations(locs);
       if (regs.length > 0) setRegisters(regs);
-      if (usrs.length > 0) setUsers(usrs);
+      if (usrs.length > 0) {
+        // One-time migration: hash any legacy plaintext PINs stored in IndexedDB
+        const legacy = usrs.filter(u => !u.pin.startsWith('pbkdf2$'));
+        if (legacy.length > 0) {
+          try {
+            const updates: { key: string; changes: { pin: string } }[] = [];
+            for (const u of legacy) {
+              updates.push({ key: u.id, changes: { pin: await hashPin(u.pin, u.id) } });
+            }
+            await db.users.bulkUpdate(updates);
+            const reloaded = await db.users.toArray();
+            setUsers(reloaded);
+            console.info(`[Security] Migrated ${legacy.length} plaintext PIN(s) to PBKDF2 hashes.`);
+          } catch (err) {
+            console.error('[Security] PIN migration failed:', err);
+            setUsers(usrs);
+          }
+        } else {
+          setUsers(usrs);
+        }
+      }
       setCustomers(custs);
 
       const openShift = allShifts.find(s => s.status === 'OPEN');
@@ -317,6 +354,7 @@ export default function NexoraPOSApp() {
   // Handle actions executed from Global Command Palette
   const handleCommandQuickAction = useCallback(
     async (actionId: string, payload?: any) => {
+      if (!currentUser) return;
       if (actionId === 'NO_SALE_DRAWER_KICK') {
         sound.playSaleSuccess();
         showToast('Cash drawer opened (No-Sale kick logged to audit trail)');
@@ -440,12 +478,118 @@ export default function NexoraPOSApp() {
     [showToast]
   );
 
+  // Shared PIN challenge — used by both the login gate and the cashier switcher
+  const pinChallengeModal = pinSwitchTarget ? (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+      <form onSubmit={handlePinSubmit} className="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden">
+        <div className="p-5 border-b border-slate-800 bg-slate-950/80 text-center space-y-1.5">
+          <h2 className="text-sm font-bold text-white">
+            {currentUser ? 'Enter PIN to switch cashier' : 'Enter PIN to unlock terminal'}
+          </h2>
+          <p className="text-xs text-slate-400">
+            <span className="text-sky-300 font-semibold">{pinSwitchTarget.name}</span> ({pinSwitchTarget.role})
+          </p>
+        </div>
+
+        <div className="p-5 space-y-3">
+          <input
+            type="password"
+            inputMode="numeric"
+            autoFocus
+            value={pinInput}
+            onChange={e => {
+              setPinInput(e.target.value);
+              setPinError(null);
+            }}
+            placeholder="••••"
+            aria-label="Staff PIN"
+            className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-3 text-center text-lg font-mono font-bold tracking-[0.4em] text-white focus:outline-hidden focus:border-sky-500"
+          />
+          {pinError && (
+            <p className="text-xs text-rose-400 text-center font-semibold">{pinError}</p>
+          )}
+        </div>
+
+        <div className="p-4 border-t border-slate-800 bg-slate-950/80 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setPinSwitchTarget(null);
+              setPinInput('');
+              setPinError(null);
+            }}
+            className="px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:bg-slate-800 text-xs"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            disabled={pinInput.length === 0}
+            className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-40 text-white text-xs font-bold"
+          >
+            {currentUser ? 'Confirm Switch' : 'Unlock'}
+          </button>
+        </div>
+      </form>
+    </div>
+  ) : null;
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-300 p-4">
         <div className="w-10 h-10 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mb-4" />
         <div className="font-bold text-sm text-white">Initializing NEXORA Offline Engine...</div>
         <p className="text-xs text-slate-500 mt-1">Mounting IndexedDB and local business state</p>
+        {pinChallengeModal}
+      </div>
+    );
+  }
+
+  // Login gate: terminal starts logged out, PIN required to unlock
+  if (!currentUser) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans items-center justify-center p-4">
+        <div className="w-full max-w-sm space-y-5">
+          <div className="text-center space-y-1.5">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-sky-950 mx-auto">
+              NX
+            </div>
+            <h1 className="text-lg font-black tracking-wide text-white">NEXORA POS</h1>
+            <p className="text-xs text-slate-400">Select your staff profile and enter your PIN to unlock.</p>
+          </div>
+
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+            {users.map(u => (
+              <button
+                key={u.id}
+                onClick={() => handleSwitchUser(u)}
+                className={`w-full p-3 rounded-xl border text-left flex items-center justify-between transition ${
+                  lastCashierId === u.id
+                    ? 'bg-sky-500/15 border-sky-500 text-white'
+                    : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-800'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center font-bold text-xs text-sky-400">
+                    {u.name.slice(0, 1)}
+                  </div>
+                  <div>
+                    <div className="font-bold text-xs text-white">{u.name}</div>
+                    <div className="text-[10px] text-slate-400">{u.email}</div>
+                  </div>
+                </div>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300">
+                  {u.role}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <p className="text-[10px] text-slate-500 text-center">
+            Data is stored on this device only.
+          </p>
+        </div>
+        {pinChallengeModal}
       </div>
     );
   }
@@ -896,58 +1040,7 @@ export default function NexoraPOSApp() {
       )}
 
       {/* Cashier Switch PIN Challenge */}
-      {pinSwitchTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-          <form onSubmit={handlePinSubmit} className="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden">
-            <div className="p-5 border-b border-slate-800 bg-slate-950/80 text-center space-y-1.5">
-              <h2 className="text-sm font-bold text-white">Enter PIN to switch cashier</h2>
-              <p className="text-xs text-slate-400">
-                Switching to <span className="text-sky-300 font-semibold">{pinSwitchTarget.name}</span> ({pinSwitchTarget.role})
-              </p>
-            </div>
-
-            <div className="p-5 space-y-3">
-              <input
-                type="password"
-                inputMode="numeric"
-                autoFocus
-                value={pinInput}
-                onChange={e => {
-                  setPinInput(e.target.value);
-                  setPinError(null);
-                }}
-                placeholder="••••"
-                aria-label="Cashier PIN"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-3 text-center text-lg font-mono font-bold tracking-[0.4em] text-white focus:outline-hidden focus:border-sky-500"
-              />
-              {pinError && (
-                <p className="text-xs text-rose-400 text-center font-semibold">{pinError}</p>
-              )}
-            </div>
-
-            <div className="p-4 border-t border-slate-800 bg-slate-950/80 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setPinSwitchTarget(null);
-                  setPinInput('');
-                  setPinError(null);
-                }}
-                className="px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:bg-slate-800 text-xs"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={pinInput.length === 0}
-                className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-40 text-white text-xs font-bold"
-              >
-                Confirm Switch
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
+      {pinChallengeModal}
 
       {/* Offline Confidence & Sync Diagnostic Modal */}
       <OfflineConfidenceModal

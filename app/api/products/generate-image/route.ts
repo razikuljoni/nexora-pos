@@ -4,6 +4,48 @@ import { matchCuratedPreset, generateVectorPlaceholder } from '@/lib/catalogImag
 
 export const runtime = 'edge';
 
+// ---- Request guards (auth + rate limiting) --------------------------------
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 10;
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function clientKey(req: NextRequest): string {
+  const fwd = req.headers.get('x-forwarded-for');
+  if (fwd) return fwd.split(',')[0].trim();
+  return req.headers.get('x-real-ip') || 'unknown';
+}
+
+function isRateLimited(key: string): boolean {
+  const now = Date.now();
+  const bucket = rateBuckets.get(key);
+
+  if (!bucket || now > bucket.resetAt) {
+    rateBuckets.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    if (rateBuckets.size > 500) {
+      // Opportunistic cleanup so the in-memory map cannot grow unbounded
+      for (const [k, v] of rateBuckets) {
+        if (now > v.resetAt) rateBuckets.delete(k);
+      }
+    }
+    return false;
+  }
+
+  bucket.count += 1;
+  return bucket.count > RATE_LIMIT_MAX;
+}
+
+function isTrustedOrigin(req: NextRequest): boolean {
+  const origin = req.headers.get('origin');
+  // Same-origin / non-browser clients send no Origin header
+  if (!origin) return true;
+
+  const allowed = (process.env.APP_URL || '').replace(/\/$/, '');
+  const host = req.headers.get('host');
+  const selfOrigins = [`https://${host}`, `http://${host}`];
+
+  return selfOrigins.includes(origin) || (!!allowed && origin === allowed);
+}
+
 // Lazy initialization of GoogleGenAI client (server-side only)
 let aiClient: GoogleGenAI | null = null;
 
@@ -18,6 +60,25 @@ function getAi(): GoogleGenAI | null {
 
 export async function POST(req: NextRequest) {
   try {
+    // Guard 1: JSON body only (blocks cross-site form submissions)
+    const contentType = req.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return NextResponse.json({ error: 'Unsupported content type' }, { status: 415 });
+    }
+
+    // Guard 2: same-origin only
+    if (!isTrustedOrigin(req)) {
+      return NextResponse.json({ error: 'Cross-origin requests are not allowed' }, { status: 403 });
+    }
+
+    // Guard 3: per-client rate limit
+    if (isRateLimited(clientKey(req))) {
+      return NextResponse.json(
+        { error: 'Too many image requests. Please wait a moment and try again.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
+    }
+
     const body = await req.json();
     const {
       productName,

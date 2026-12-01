@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import QRCode from 'qrcode';
 import {
   Printer,
@@ -20,6 +20,7 @@ import {
 import type { Sale, Location } from '@/lib/types';
 import { sound } from '@/lib/audio';
 import { printService } from '@/lib/services/printService';
+import { computeReceiptHash, shortReceiptHash } from '@/lib/services/receiptHash';
 
 interface ReceiptModalProps {
   isOpen: boolean;
@@ -44,27 +45,34 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedEscPos, setCopiedEscPos] = useState(false);
+  const [verification, setVerification] = useState<{
+    saleId: string;
+    url: string;
+    displayHash: string;
+  } | null>(null);
 
-  // Compute digital verification token & URL
-  const { verificationUrl, verificationHash } = useMemo(() => {
-    if (!sale) return { verificationUrl: '', verificationHash: '' };
-
-    // Deterministic pseudo-cryptographic hash for digital verification
-    const rawSig = `${sale.orderNumber}|${sale.total.toFixed(2)}|${sale.createdAt}|${sale.registerId}`;
-    let hashNum = 0;
-    for (let i = 0; i < rawSig.length; i++) {
-      hashNum = (hashNum << 5) - hashNum + rawSig.charCodeAt(i);
-      hashNum |= 0;
-    }
-    const hexHash = Math.abs(hashNum).toString(16).toUpperCase().padStart(8, '0');
-    const hash = `NEX-VRF-${sale.orderNumber.replace(/[^0-9]/g, '').slice(-4) || '9981'}-${hexHash.slice(0, 4)}`;
-
-    // Digital verification URL
-    const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://nexora.pos';
-    const url = `${baseUrl}/verify?order=${encodeURIComponent(sale.orderNumber)}&total=${sale.total.toFixed(2)}&time=${encodeURIComponent(sale.createdAt)}&hash=${hash}`;
-
-    return { verificationUrl: url, verificationHash: hash };
+  // Compute SHA-256 receipt hash + verification URL from the stored sale record
+  useEffect(() => {
+    if (!sale) return;
+    let ignore = false;
+    (async () => {
+      const fullHash = await computeReceiptHash(sale);
+      if (ignore) return;
+      const baseUrl = typeof window !== 'undefined' ? window.location.origin : '';
+      setVerification({
+        saleId: sale.id,
+        displayHash: shortReceiptHash(fullHash, sale.orderNumber),
+        url: `${baseUrl}/verify?order=${encodeURIComponent(sale.orderNumber)}&hash=${fullHash}`,
+      });
+    })();
+    return () => {
+      ignore = true;
+    };
   }, [sale]);
+
+  // Only expose values that belong to the currently displayed sale
+  const verificationUrl = verification && verification.saleId === sale?.id ? verification.url : '';
+  const verificationHash = verification && verification.saleId === sale?.id ? verification.displayHash : '';
 
   // Generate QR Code data URL when sale is loaded
   useEffect(() => {

@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import {
   Settings,
   Building,
-  Store,
   Coffee,
   ShoppingBag,
   Users,
@@ -12,15 +11,9 @@ import {
   RefreshCw,
   Sliders,
   Check,
-  Shield,
-  Volume2,
-  VolumeX,
-  ShieldCheck,
   Download,
   Lock,
   FileCheck,
-  Archive,
-  Radio,
   Wifi,
   WifiOff,
   Clock,
@@ -51,14 +44,14 @@ interface SettingsViewProps {
 export const SettingsView: React.FC<SettingsViewProps> = ({
   locations,
   currentLocation,
-  registers,
-  currentRegister,
+  registers: _registers,
+  currentRegister: _currentRegister,
   users,
   currentUser,
   businessMode,
   onSetBusinessMode,
   onSwitchLocation,
-  onSwitchRegister,
+  onSwitchRegister: _onSwitchRegister,
   onSwitchUser,
   onRefreshData,
 }) => {
@@ -87,8 +80,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       autoSyncIntervalSec: 30,
     };
   });
-  const [isManualSyncing, setIsManualSyncing] = useState(false);
-  const [syncFeedbackMessage, setSyncFeedbackMessage] = useState<string | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -103,34 +94,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     };
   }, []);
 
-  const handleToggleAutoSync = () => {
-    sound.playClick();
-    const nextVal = !syncStatus.isAutoSyncEnabled;
-    syncEngine.setAutoSyncEnabled(nextVal);
-  };
+  // Real service-worker registration state (never assumed)
+  const [swStatus, setSwStatus] = useState<'checking' | 'active' | 'inactive'>('checking');
 
-  const handleTriggerManualSync = async () => {
-    sound.playClick();
-    setIsManualSyncing(true);
-    setSyncFeedbackMessage(null);
-    try {
-      const result = await syncEngine.syncOutbox();
-      await onRefreshData();
-      sound.playSuccess();
-      if (result.processed > 0) {
-        setSyncFeedbackMessage(`Synced ${result.processed} pending operation(s)`);
-      } else {
-        setSyncFeedbackMessage('All local data is up to date');
+  useEffect(() => {
+    let isMounted = true;
+    (async () => {
+      if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
+        if (isMounted) setSwStatus('inactive');
+        return;
       }
-      setTimeout(() => setSyncFeedbackMessage(null), 3000);
-    } catch (err: any) {
-      sound.playError();
-      setSyncFeedbackMessage(`Sync failed: ${err.message}`);
-      setTimeout(() => setSyncFeedbackMessage(null), 4000);
-    } finally {
-      setIsManualSyncing(false);
-    }
-  };
+      try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        const running = !!(reg && (reg.active || reg.installing || reg.waiting));
+        if (isMounted) setSwStatus(running ? 'active' : 'inactive');
+      } catch {
+        if (isMounted) setSwStatus('inactive');
+      }
+    })();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleResetData = async () => {
     if (confirm('Are you sure you want to reset offline IndexedDB storage with fresh demo data?')) {
@@ -150,50 +135,50 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
   return (
     <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6 bg-slate-950 text-slate-100">
-      {/* Header */}
+      {/* Top Header */}
       <div className="border-b border-slate-800 pb-5">
         <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2.5">
           <Settings className="w-6 h-6 text-sky-400" />
-          Terminal & Business Settings
+          Terminal Settings & Environment
         </h1>
         <p className="text-xs text-slate-400 mt-1">
-          Configure operating profile, multi-location register assignments, staff roles, and offline storage.
+          Configure business operating modes, store locations, staff cashiers, secure database backups, and hardware printers.
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4 sm:gap-6 w-full max-w-5xl">
-        {/* Operating Profile Mode */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl">
+        {/* Business Mode (Retail vs Café QSR) */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
               <Sliders className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white">Business Operating Profile</h2>
-              <p className="text-xs text-slate-400">Tailors checkout workflows & catalog layouts</p>
+              <h2 className="text-sm font-bold text-white">Business Operating Mode</h2>
+              <p className="text-xs text-slate-400">Optimizes POS terminal layout and workflows</p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div className="grid grid-cols-2 gap-3 pt-1">
             <button
               onClick={() => {
                 sound.playClick();
                 onSetBusinessMode('RETAIL');
               }}
-              className={`p-4 rounded-xl border text-left flex flex-col justify-between transition ${
+              className={`p-3.5 rounded-xl border text-left flex flex-col justify-between transition ${
                 businessMode === 'RETAIL'
-                  ? 'bg-sky-500/15 border-sky-500 text-white shadow-sm'
+                  ? 'bg-purple-500/15 border-purple-500 text-white shadow-md'
                   : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-850'
               }`}
             >
-              <div className="flex items-center justify-between mb-2">
-                <ShoppingBag className="w-5 h-5 text-sky-400" />
-                {businessMode === 'RETAIL' && <Check className="w-4 h-4 text-sky-400" />}
+              <div className="flex items-center justify-between mb-3">
+                <ShoppingBag className={`w-5 h-5 ${businessMode === 'RETAIL' ? 'text-purple-400' : 'text-slate-500'}`} />
+                {businessMode === 'RETAIL' && <Check className="w-4 h-4 text-purple-400" />}
               </div>
-              <div className="font-bold text-xs text-white">Retail Mode</div>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Optimized for high-density barcode scanning, SKU lookups, merchandise, and retail inventory.
-              </p>
+              <div>
+                <div className="font-bold text-xs text-white">Retail High-Speed</div>
+                <div className="text-[10px] text-slate-400 mt-0.5">Barcode scanning & SKU grids</div>
+              </div>
             </button>
 
             <button
@@ -201,33 +186,33 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 sound.playClick();
                 onSetBusinessMode('CAFE');
               }}
-              className={`p-4 rounded-xl border text-left flex flex-col justify-between transition ${
+              className={`p-3.5 rounded-xl border text-left flex flex-col justify-between transition ${
                 businessMode === 'CAFE'
-                  ? 'bg-purple-500/15 border-purple-500 text-white shadow-sm'
+                  ? 'bg-purple-500/15 border-purple-500 text-white shadow-md'
                   : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-850'
               }`}
             >
-              <div className="flex items-center justify-between mb-2">
-                <Coffee className="w-5 h-5 text-purple-400" />
+              <div className="flex items-center justify-between mb-3">
+                <Coffee className={`w-5 h-5 ${businessMode === 'CAFE' ? 'text-purple-400' : 'text-slate-500'}`} />
                 {businessMode === 'CAFE' && <Check className="w-4 h-4 text-purple-400" />}
               </div>
-              <div className="font-bold text-xs text-white">Café / QSR Mode</div>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Touch-first barista modifiers (milk, syrups, temperature), table assignment, and kitchen prep notes.
-              </p>
+              <div>
+                <div className="font-bold text-xs text-white">Café / QSR</div>
+                <div className="text-[10px] text-slate-400 mt-0.5">Modifiers, tables & KDS tickets</div>
+              </div>
             </button>
           </div>
         </div>
 
-        {/* Multi-Location Switcher */}
+        {/* Store Location Selector */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
               <Building className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white">Location & Store Assignment</h2>
-              <p className="text-xs text-slate-400">Current store terminal: {currentLocation.name}</p>
+              <h2 className="text-sm font-bold text-white">Active Store Location</h2>
+              <p className="text-xs text-slate-400">Determines inventory scope and local tax rates</p>
             </div>
           </div>
 
@@ -249,10 +234,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 >
                   <div>
                     <div className="font-bold text-xs text-white">{loc.name}</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{loc.address}</div>
+                    <div className="text-[10px] text-slate-400 mt-0.5">{loc.address}</div>
                   </div>
-                  <div className="text-right text-[11px] font-mono">
-                    <span className="text-slate-500">Tax: {(loc.taxRate * 100).toFixed(1)}%</span>
+                  <div className="text-right shrink-0">
+                    <span className="text-xs font-mono font-bold text-emerald-400">{loc.currencySymbol}</span>
+                    <div className="text-[10px] text-slate-400">Tax: {(loc.taxRate * 100).toFixed(2)}%</div>
                   </div>
                 </button>
               );
@@ -294,7 +280,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     </div>
                     <div>
                       <div className="font-bold text-xs text-white">{u.name}</div>
-                      <div className="text-[10px] text-slate-400 font-mono">PIN: ****</div>
+                      <div className="text-[10px] text-slate-400">
+                        {isSelected ? 'Active cashier' : 'PIN required to switch'}
+                      </div>
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300">
@@ -306,96 +294,40 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </div>
 
-        {/* Automatic Background Sync & Cloud Outbox */}
+        {/* Local Data Storage (no cloud sync in this build) */}
         <div id="settings-card-background-sync" className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div
-                className={`p-2 rounded-xl border ${
-                  syncStatus.isAutoSyncEnabled
-                    ? 'bg-sky-500/10 text-sky-400 border-sky-500/20'
-                    : 'bg-slate-800 text-slate-400 border-slate-700'
-                }`}
-              >
-                <Radio
-                  className={`w-5 h-5 ${
-                    syncStatus.isAutoSyncEnabled && syncStatus.isOnline
-                      ? 'animate-pulse text-sky-400'
-                      : 'text-slate-400'
-                  }`}
-                />
+              <div className="p-2 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                <Database className="w-5 h-5" />
               </div>
               <div>
                 <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                  Automatic Background Sync
-                  <span
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border ${
-                      syncStatus.isAutoSyncEnabled
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                        : 'bg-slate-800 text-slate-400 border-slate-700'
-                    }`}
-                  >
-                    {syncStatus.isAutoSyncEnabled ? 'ENABLED' : 'DISABLED'}
+                  Data Storage
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border bg-slate-800 text-slate-300 border-slate-700">
+                    DEVICE ONLY
                   </span>
                 </h2>
                 <p className="text-xs text-slate-400">
-                  Auto-synchronize pending outbox records to central server
+                  All sales, inventory and cash records are stored on this device only
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Toggle Switch Row */}
-          <div className="p-3.5 bg-slate-950 border border-slate-800/90 rounded-xl flex items-center justify-between gap-4">
-            <div className="space-y-1 pr-2">
-              <div className="text-xs font-bold text-white flex items-center gap-2">
-                Periodic Online Background Sync
-                {syncStatus.isAutoSyncEnabled && (
-                  <span className="text-[10.5px] font-mono font-semibold text-emerald-400 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                    Every {syncStatus.autoSyncIntervalSec}s
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                When connected to the network, periodically flushes pending sales transactions, inventory movements, and cash movements automatically.
-              </p>
-            </div>
-
-            {/* Toggle Switch Component */}
-            <div className="flex flex-col items-end gap-1 shrink-0">
-              <button
-                id="toggle-auto-background-sync"
-                type="button"
-                role="switch"
-                aria-checked={syncStatus.isAutoSyncEnabled}
-                aria-label="Toggle periodic automatic background syncing when online"
-                onClick={handleToggleAutoSync}
-                className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 focus:ring-offset-slate-900 ${
-                  syncStatus.isAutoSyncEnabled ? 'bg-emerald-500' : 'bg-slate-700'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                    syncStatus.isAutoSyncEnabled ? 'translate-x-5' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-              <span
-                className={`text-[10px] font-mono font-medium ${
-                  syncStatus.isAutoSyncEnabled ? 'text-emerald-400' : 'text-slate-500'
-                }`}
-              >
-                {syncStatus.isAutoSyncEnabled ? 'Auto-sync ON' : 'Auto-sync OFF'}
-              </span>
-            </div>
+          {/* Offline behaviour note */}
+          <div className="p-3.5 bg-slate-950 border border-slate-800/90 rounded-xl">
+            <div className="text-xs font-bold text-white mb-1">Offline behaviour</div>
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              Checkout, refunds and stock adjustments keep working with no network connection.
+              Records are written to this device&apos;s local database and are not uploaded anywhere.
+            </p>
           </div>
 
-          {/* Sync Diagnostics & Status */}
+          {/* Device Status */}
           <div className="p-3.5 bg-slate-950/60 border border-slate-800/80 rounded-xl space-y-2 text-xs">
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Connection Engine:</span>
+              <span className="text-slate-400">Network:</span>
               <span className="font-mono font-semibold flex items-center gap-1.5">
                 {syncStatus.isOnline ? (
                   <span className="text-emerald-400 flex items-center gap-1">
@@ -405,68 +337,24 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 ) : (
                   <span className="text-amber-400 flex items-center gap-1">
                     <WifiOff className="w-3.5 h-3.5 text-amber-400" />
-                    Offline (Suspended)
+                    Offline — terminal keeps working
                   </span>
                 )}
               </span>
             </div>
 
             <div className="flex justify-between items-center">
-              <span className="text-slate-400">Pending Outbox Queue:</span>
-              <span className="font-mono">
-                {syncStatus.pendingCount > 0 ? (
-                  <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
-                    {syncStatus.pendingCount} pending
-                  </span>
-                ) : (
-                  <span className="text-slate-400">0 items (Up to date)</span>
-                )}
-              </span>
-            </div>
-
-            <div className="flex justify-between items-center">
-              <span className="text-slate-400">Last Outbox Synchronization:</span>
+              <span className="text-slate-400">Storage target:</span>
               <span className="font-mono text-slate-300 flex items-center gap-1">
-                <Clock className="w-3 h-3 text-slate-500" />
-                {syncStatus.lastSyncTime
-                  ? new Date(syncStatus.lastSyncTime).toLocaleTimeString([], {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                      second: '2-digit',
-                    })
-                  : 'Never'}
+                <Database className="w-3.5 h-3.5 text-slate-500" />
+                This device (IndexedDB)
               </span>
             </div>
-          </div>
 
-          {/* Feedback Message */}
-          {syncFeedbackMessage && (
-            <div className="p-2.5 rounded-xl bg-slate-950 border border-sky-500/30 text-sky-300 text-xs flex items-center gap-2 animate-in fade-in">
-              <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
-              <span>{syncFeedbackMessage}</span>
+            <div className="flex justify-between items-center">
+              <span className="text-slate-400">Cloud sync:</span>
+              <span className="font-mono text-slate-400">Not configured</span>
             </div>
-          )}
-
-          {/* Manual Force Sync Button */}
-          <div className="pt-1">
-            <button
-              id="btn-manual-sync-now"
-              type="button"
-              onClick={handleTriggerManualSync}
-              disabled={isManualSyncing || syncStatus.isSyncing || !syncStatus.isOnline}
-              className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 disabled:opacity-50 text-white text-xs font-semibold transition flex items-center justify-center gap-2 border border-slate-700"
-            >
-              <RefreshCw
-                className={`w-3.5 h-3.5 ${
-                  isManualSyncing || syncStatus.isSyncing ? 'animate-spin text-sky-400' : 'text-slate-400'
-                }`}
-              />
-              <span>
-                {isManualSyncing || syncStatus.isSyncing
-                  ? 'Synchronizing Outbox...'
-                  : 'Sync Outbox Now'}
-              </span>
-            </button>
           </div>
         </div>
 
@@ -477,7 +365,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-              <ShieldCheck className="w-5 h-5" />
+              <FileCheck className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-sm font-bold text-white flex items-center gap-2">
@@ -504,45 +392,25 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Last Off-Site Archive:</span>
               <span className="font-mono text-slate-300">
-                {lastBackupDate
-                  ? new Date(lastBackupDate).toLocaleDateString() +
-                    ' ' +
-                    new Date(lastBackupDate).toLocaleTimeString([], {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })
-                  : 'No archives created yet'}
+                {lastBackupDate ? new Date(lastBackupDate).toLocaleString() : 'Never'}
               </span>
             </div>
           </div>
 
-          <div className="space-y-2 pt-1">
-            <button
-              id="btn-open-export-archive-modal"
-              onClick={() => {
-                sound.playClick();
-                setIsExportModalOpen(true);
-              }}
-              className="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-sky-950"
-            >
-              <Download className="w-4 h-4" />
-              Export Encrypted Database Backup
-            </button>
-            <button
-              id="btn-verify-archive-modal"
-              onClick={() => {
-                sound.playClick();
-                setIsExportModalOpen(true);
-              }}
-              className="w-full py-2 rounded-xl border border-slate-800 hover:bg-slate-800 text-slate-400 hover:text-white text-xs font-medium transition flex items-center justify-center gap-1.5"
-            >
-              <FileCheck className="w-3.5 h-3.5 text-slate-400" />
-              Verify / Decrypt Existing Backup
-            </button>
-          </div>
+          <button
+            id="btn-open-export-archive-modal"
+            onClick={() => {
+              sound.playClick();
+              setIsExportModalOpen(true);
+            }}
+            className="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-md shadow-sky-950"
+          >
+            <Download className="w-4 h-4" />
+            Export Encrypted Archive (.nexo)
+          </button>
         </div>
 
-        {/* Local IndexedDB Diagnostics & Reset */}
+        {/* Offline Storage & Demo Seed */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20">
@@ -565,7 +433,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Service Worker:</span>
-              <span className="font-mono text-white">/sw.js (Active Cache)</span>
+              <span
+                className={`font-mono ${
+                  swStatus === 'active'
+                    ? 'text-emerald-400'
+                    : swStatus === 'inactive'
+                      ? 'text-amber-400'
+                      : 'text-slate-400'
+                }`}
+              >
+                {swStatus === 'checking'
+                  ? 'Checking…'
+                  : swStatus === 'active'
+                    ? '/sw.js (Active Cache)'
+                    : '/sw.js (Not registered)'}
+              </span>
             </div>
           </div>
 
@@ -580,13 +462,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </div>
 
-      {/* Export Data Archive Modal */}
       <ExportArchiveModal
         isOpen={isExportModalOpen}
-        onClose={() => setIsExportModalOpen(false)}
+        onClose={() => {
+          setIsExportModalOpen(false);
+          if (typeof window !== 'undefined') {
+            setLastBackupDate(localStorage.getItem('nexora_last_backup_at'));
+          }
+        }}
+        currentLocation={currentLocation}
         currentUser={currentUser}
-        allUsers={users}
-        onBackupExported={() => setLastBackupDate(new Date().toISOString())}
       />
     </div>
   );
