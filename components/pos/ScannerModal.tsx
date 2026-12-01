@@ -83,7 +83,7 @@ export const ScannerModal: React.FC<ScannerModalProps> = ({ isOpen, onScan, onCl
               />
               <button
                 type="submit"
-                className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold transition flex items-center gap-1.5"
               >
                 <Check className="w-4 h-4" /> Add
               </button>

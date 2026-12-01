@@ -186,7 +186,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                   setCountedCashInput('');
                   setIsCloseShiftModal(true);
                 }}
-                className="px-4 sm:px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-rose-950"
+                className="px-4 sm:px-5 py-2 rounded-xl bg-rose-700 hover:bg-rose-500 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-rose-950"
               >
                 <Lock className="w-4 h-4" />
                 <span>Close Shift</span>
@@ -198,7 +198,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                 sound.playClick();
                 setIsOpenShiftModal(true);
               }}
-              className="px-5 sm:px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-emerald-950"
+              className="px-5 sm:px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-emerald-950"
             >
               <Unlock className="w-4 h-4" />
               <span>Open New Shift</span>
@@ -216,7 +216,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
               <div className="text-xl font-bold font-mono text-white mt-1">
                 {currentLocation.currencySymbol}{activeShift.openingFloat.toFixed(2)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-1">Initial Cash</div>
+              <div className="text-[10px] text-slate-400 mt-1">Initial Cash</div>
             </div>
 
             <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
@@ -224,7 +224,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
               <div className="text-xl font-bold font-mono text-emerald-400 mt-1">
                 +{currentLocation.currencySymbol}{activeShift.cashSales.toFixed(2)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-1">Tendered cash</div>
+              <div className="text-[10px] text-slate-400 mt-1">Tendered cash</div>
             </div>
 
             <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
@@ -232,7 +232,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
               <div className="text-xl font-bold font-mono text-sky-400 mt-1">
                 {currentLocation.currencySymbol}{(activeShift.cardSales + activeShift.mobileSales).toFixed(2)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-1">Electronic payments</div>
+              <div className="text-[10px] text-slate-400 mt-1">Electronic payments</div>
             </div>
 
             <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
@@ -240,7 +240,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
               <div className="text-xl font-bold font-mono text-amber-400 mt-1">
                 {currentLocation.currencySymbol}{(activeShift.cashIn - activeShift.cashOut - activeShift.safeDrops).toFixed(2)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-1">In - Out - Drops</div>
+              <div className="text-[10px] text-slate-400 mt-1">In - Out - Drops</div>
             </div>
 
             <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
@@ -248,7 +248,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
               <div className="text-xl font-bold font-mono text-rose-400 mt-1">
                 -{currentLocation.currencySymbol}{activeShift.cashRefunds.toFixed(2)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-1">Returned to customer</div>
+              <div className="text-[10px] text-slate-400 mt-1">Returned to customer</div>
             </div>
 
             <div className="bg-slate-900 border-2 border-emerald-500/40 p-4 rounded-xl bg-emerald-950/10">
@@ -300,11 +300,11 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                 <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Shift Cash Movement Ledger ({cashMovements.length})
                 </h2>
-                <span className="text-xs text-slate-500">Immutable drawer events</span>
+                <span className="text-xs text-slate-400">Immutable drawer events</span>
               </div>
 
               {cashMovements.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-500">
+                <div className="p-8 text-center text-xs text-slate-400">
                   No cash movements recorded yet for this active shift.
                 </div>
               ) : (
@@ -334,7 +334,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                         <div className={`font-mono font-bold ${mov.amount >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                           {mov.amount >= 0 ? '+' : ''}{currentLocation.currencySymbol}{mov.amount.toFixed(2)}
                         </div>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-[10px] text-slate-400">
                           {new Date(mov.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </div>
                       </div>
@@ -358,7 +358,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
           </div>
           <button
             onClick={() => setIsOpenShiftModal(true)}
-            className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition shadow-md shadow-emerald-950"
+            className="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-xs font-bold text-white transition shadow-md shadow-emerald-950"
           >
             Open Register Shift Now
           </button>
@@ -374,7 +374,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
         {/* Mobile Shift Cards (< md) */}
         <div className="md:hidden divide-y divide-slate-800/70">
           {pastShifts.length === 0 ? (
-            <div className="p-6 text-center text-xs text-slate-500">
+            <div className="p-6 text-center text-xs text-slate-400">
               No historical shifts recorded yet.
             </div>
           ) : (
@@ -390,7 +390,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                       sound.playClick();
                       setSelectedZReportShift(s);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 text-[11px] font-medium"
+                    className="min-h-6 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 text-[11px] font-medium"
                   >
                     Z-Report
                   </button>
@@ -462,7 +462,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                   <td className="p-3 text-right">
                     <button
                       onClick={() => setSelectedZReportShift(s)}
-                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 text-[11px] font-medium"
+                      className="min-h-6 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 text-[11px] font-medium"
                     >
                       View Z-Report
                     </button>
@@ -522,7 +522,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+                className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-bold"
               >
                 Confirm & Open Shift
               </button>
@@ -598,7 +598,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold"
+                className="px-5 py-2 rounded-xl bg-amber-700 hover:bg-amber-500 text-white text-xs font-bold"
               >
                 Record Movement
               </button>
@@ -633,7 +633,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                 <div className="flex justify-between items-center text-slate-300">
                   <span>PHYSICAL COUNT:</span>
                   <div className="flex items-center gap-1">
-                    <span className="text-slate-500">{currentLocation.currencySymbol}</span>
+                    <span className="text-slate-400">{currentLocation.currencySymbol}</span>
                     <input
                       type="number"
                       step="0.01"
@@ -717,7 +717,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-2"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 Commit & Finalize Close
@@ -822,7 +822,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                     Variance Note: {selectedZReportShift.varianceReason}
                   </div>
                 )}
-                <div className="text-center pt-2 text-[9px] text-slate-500">
+                <div className="text-center pt-2 text-[9px] text-slate-400">
                   {selectedZReportShift.variance !== null
                     ? 'Reconciled — Variance Computed • End of Shift Ledger'
                     : 'Not Yet Counted — Reconciliation Pending'}

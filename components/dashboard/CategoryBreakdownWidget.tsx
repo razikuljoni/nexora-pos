@@ -105,7 +105,7 @@ export const CategoryBreakdownWidget: React.FC<CategoryBreakdownWidgetProps> = (
 
           <div className="space-y-2.5">
             {categoryMetrics.length === 0 ? (
-              <div className="text-xs text-slate-500 py-4 text-center">
+              <div className="text-xs text-slate-400 py-4 text-center">
                 No categorical sales logged yet.
               </div>
             ) : (
@@ -151,7 +151,7 @@ export const CategoryBreakdownWidget: React.FC<CategoryBreakdownWidgetProps> = (
 
           <div className="space-y-2">
             {topProducts.length === 0 ? (
-              <div className="text-xs text-slate-500 py-4 text-center">
+              <div className="text-xs text-slate-400 py-4 text-center">
                 No items sold yet.
               </div>
             ) : (

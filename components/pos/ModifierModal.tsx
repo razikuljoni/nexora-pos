@@ -166,7 +166,7 @@ const ModifierModalContent: React.FC<{
             </button>
             <button
               onClick={handleConfirm}
-              className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-sky-950"
+              className="px-5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-sky-950"
             >
               <Check className="w-4 h-4" />
               Add to Cart ({currencySymbol}{calculatedUnitPrice.toFixed(2)})

@@ -174,7 +174,7 @@ export const LowStockAlertsWidget: React.FC<LowStockAlertsWidgetProps> = ({
           <div className="text-lg font-black font-mono text-rose-400 mt-0.5">
             {stats.outOfStockCount}
           </div>
-          <div className="text-[10px] text-slate-500">0 units remaining</div>
+          <div className="text-[10px] text-slate-400">0 units remaining</div>
         </button>
 
         <button
@@ -193,7 +193,7 @@ export const LowStockAlertsWidget: React.FC<LowStockAlertsWidgetProps> = ({
           <div className="text-lg font-black font-mono text-amber-300 mt-0.5">
             {stats.criticalCount}
           </div>
-          <div className="text-[10px] text-slate-500">≤ 50% min threshold</div>
+          <div className="text-[10px] text-slate-400">≤ 50% min threshold</div>
         </button>
 
         <button
@@ -212,7 +212,7 @@ export const LowStockAlertsWidget: React.FC<LowStockAlertsWidgetProps> = ({
           <div className="text-lg font-black font-mono text-sky-300 mt-0.5">
             {stats.totalAlerts}
           </div>
-          <div className="text-[10px] text-slate-500">Action recommended</div>
+          <div className="text-[10px] text-slate-400">Action recommended</div>
         </button>
       </div>
 
@@ -222,7 +222,7 @@ export const LowStockAlertsWidget: React.FC<LowStockAlertsWidgetProps> = ({
           <label htmlFor="low-stock-search" className="sr-only">
             Search low stock items by SKU or name
           </label>
-          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             id="low-stock-search"
             type="text"
@@ -259,10 +259,10 @@ export const LowStockAlertsWidget: React.FC<LowStockAlertsWidgetProps> = ({
       {/* Product List Table / Cards */}
       <div className="space-y-2 max-h-72 overflow-y-auto pr-1 scrollbar-thin">
         {filteredItems.length === 0 ? (
-          <div className="py-8 text-center text-slate-500 text-xs bg-slate-950/40 rounded-xl border border-slate-800/60 flex flex-col items-center justify-center gap-2">
+          <div className="py-8 text-center text-slate-400 text-xs bg-slate-950/40 rounded-xl border border-slate-800/60 flex flex-col items-center justify-center gap-2">
             <CheckCircle2 className="w-6 h-6 text-emerald-400" />
             <span className="font-semibold text-slate-300">All inventory levels are healthy!</span>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-slate-400">
               No products currently breach minimum replenishment thresholds.
             </span>
           </div>
@@ -328,7 +328,7 @@ export const LowStockAlertsWidget: React.FC<LowStockAlertsWidgetProps> = ({
                       <span className={`font-bold ${isOutOfStock ? 'text-rose-400' : isCritical ? 'text-amber-400' : 'text-sky-400'}`}>
                         {stock}
                       </span>
-                      <span className="text-slate-500"> / {minStock} min</span>
+                      <span className="text-slate-400"> / {minStock} min</span>
                     </div>
                   </div>
                 </div>
@@ -350,7 +350,7 @@ export const LowStockAlertsWidget: React.FC<LowStockAlertsWidgetProps> = ({
                     type="button"
                     disabled={restockingSku === product.sku}
                     onClick={() => handleQuickRestock(product, 50)}
-                    className="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white shadow-xs flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
+                    className="px-2.5 py-1 rounded-lg bg-sky-700 hover:bg-sky-600 text-xs font-bold text-white shadow-xs flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
                     title="Quick Restock +50 units"
                   >
                     <Plus className="w-3 h-3 text-white" />

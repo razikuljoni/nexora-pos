@@ -397,7 +397,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               sound.playClick();
               setIsNewProductModal(true);
             }}
-            className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-sky-950"
+            className="px-5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-sky-950"
           >
             <Plus className="w-4 h-4" />
             Add Catalog Product
@@ -619,7 +619,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           <label htmlFor="inventory-search" className="sr-only">
             Search catalog by name, SKU, or barcode
           </label>
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             id="inventory-search"
             type="text"
@@ -694,7 +694,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         {/* Mobile Product Cards (< md) */}
         <div className="md:hidden divide-y divide-slate-800/80">
           {filteredProducts.length === 0 ? (
-            <div className="p-8 text-center text-slate-500 text-xs">
+            <div className="p-8 text-center text-slate-400 text-xs">
               No products match the selected filters or search query.
             </div>
           ) : (
@@ -879,7 +879,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             <tbody className="divide-y divide-slate-800/60">
               {filteredProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-slate-500">
+                  <td colSpan={7} className="p-8 text-center text-slate-400">
                     No products match the selected filters or search query.
                   </td>
                 </tr>
@@ -911,7 +911,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                       {/* SKU / Barcode */}
                       <td className="p-3.5 font-mono">
                         <div className="font-bold text-white">{prod.sku}</div>
-                        <div className="text-[10px] text-slate-500">{prod.barcode}</div>
+                        <div className="text-[10px] text-slate-400">{prod.barcode}</div>
                       </td>
 
                       {/* Product Name & Visual Thumbnail */}
@@ -1147,7 +1147,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
             <div className="p-5 overflow-y-auto space-y-3 flex-1">
               {productMovements.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-500">
+                <div className="p-8 text-center text-xs text-slate-400">
                   No recorded ledger movements for this item.
                 </div>
               ) : (
@@ -1177,7 +1177,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                           )}
                         </div>
                         <div className="text-slate-400 text-[11px] font-sans">{mov.reasonCode}</div>
-                        <div className="text-[10px] text-slate-500">
+                        <div className="text-[10px] text-slate-400">
                           By {mov.createdBy} • {new Date(mov.createdAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}
                         </div>
                       </div>
@@ -1190,7 +1190,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                         >
                           {mov.quantity > 0 ? `+${mov.quantity}` : mov.quantity}
                         </div>
-                        <div className="text-[10px] text-slate-500">Cost: ${mov.unitCost.toFixed(2)}</div>
+                        <div className="text-[10px] text-slate-400">Cost: ${mov.unitCost.toFixed(2)}</div>
                       </div>
                     </div>
                   ))}
@@ -1288,7 +1288,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               <button
                 type="submit"
                 disabled={adjustQuantity === 0}
-                className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-40 text-white text-xs font-bold flex items-center gap-1.5"
+                className="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold flex items-center gap-1.5"
               >
                 <Check className="w-4 h-4" /> Save Ledger Adjustment
               </button>
@@ -1506,7 +1506,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-1.5"
+                className="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5"
               >
                 <Check className="w-4 h-4" /> Save Catalog Item
               </button>

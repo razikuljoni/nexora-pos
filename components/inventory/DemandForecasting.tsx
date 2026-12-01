@@ -591,7 +591,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
                 setActiveTab('table');
               }}
               className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition ${
-                activeTab === 'table' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                activeTab === 'table' ? 'bg-sky-700 text-white shadow-xs' : 'text-slate-400 hover:text-white'
               }`}
             >
               <Package className="w-3.5 h-3.5" />
@@ -604,7 +604,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
                 setActiveTab('chart');
               }}
               className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition ${
-                activeTab === 'chart' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                activeTab === 'chart' ? 'bg-sky-700 text-white shadow-xs' : 'text-slate-400 hover:text-white'
               }`}
             >
               <TrendingDown className="w-3.5 h-3.5" />
@@ -617,7 +617,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
                 setActiveTab('procurement');
               }}
               className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition ${
-                activeTab === 'procurement' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                activeTab === 'procurement' ? 'bg-sky-700 text-white shadow-xs' : 'text-slate-400 hover:text-white'
               }`}
             >
               <ShoppingCart className="w-3.5 h-3.5" />
@@ -713,7 +713,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
           {/* Historical Time Horizon */}
           <div className="flex items-center gap-1.5">
             <span className="text-slate-400 font-medium flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-slate-500" /> Velocity Window:
+              <Clock className="w-3.5 h-3.5 text-slate-400" /> Velocity Window:
             </span>
             <div className="flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700/60">
               {(['7d', '14d', '30d', 'all'] as TimeHorizon[]).map(th => (
@@ -725,7 +725,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
                     setTimeHorizon(th);
                   }}
                   className={`px-2 py-1 rounded-md text-[11px] font-bold uppercase transition ${
-                    timeHorizon === th ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+                    timeHorizon === th ? 'bg-sky-700 text-white shadow-xs' : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   {th === 'all' ? 'All Time' : th}
@@ -737,7 +737,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
           {/* Supplier Lead Time Tuner */}
           <div className="flex items-center gap-1.5">
             <span className="text-slate-400 font-medium flex items-center gap-1">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500" /> Lead Time:
+              <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" /> Lead Time:
             </span>
             <select
               id="forecast-lead-time-select"
@@ -759,7 +759,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
           {/* Target Buffer Coverage Tuner */}
           <div className="flex items-center gap-1.5">
             <span className="text-slate-400 font-medium flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5 text-slate-500" /> Target Buffer:
+              <Calendar className="w-3.5 h-3.5 text-slate-400" /> Target Buffer:
             </span>
             <select
               id="forecast-target-buffer-select"
@@ -782,7 +782,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
           {locations.length > 1 && (
             <div className="flex items-center gap-1.5">
               <span className="text-slate-400 font-medium flex items-center gap-1">
-                <Building2 className="w-3.5 h-3.5 text-slate-500" /> Location:
+                <Building2 className="w-3.5 h-3.5 text-slate-400" /> Location:
               </span>
               <select
                 id="forecast-location-select"
@@ -821,7 +821,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
       {/* Risk Filter Category Badges */}
       <div className="flex flex-wrap items-center gap-1.5 mb-4 text-xs">
         <span className="text-slate-400 font-medium mr-1 flex items-center gap-1">
-          <Filter className="w-3.5 h-3.5 text-slate-500" /> Filter Risk:
+          <Filter className="w-3.5 h-3.5 text-slate-400" /> Filter Risk:
         </span>
         <button
           id="risk-filter-all"
@@ -831,7 +831,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
           }}
           className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
             riskFilter === 'ALL'
-              ? 'bg-sky-600 text-white'
+              ? 'bg-sky-700 text-white'
               : 'bg-slate-800 text-slate-400 hover:text-white border border-slate-700/60'
           }`}
         >
@@ -845,7 +845,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
           }}
           className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
             riskFilter === 'CRITICAL'
-              ? 'bg-rose-600 text-white'
+              ? 'bg-rose-700 text-white'
               : 'bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30'
           }`}
         >
@@ -860,7 +860,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
           }}
           className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
             riskFilter === 'REORDER_NEEDED'
-              ? 'bg-amber-600 text-white'
+              ? 'bg-amber-700 text-white'
               : 'bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 border border-amber-500/30'
           }`}
         >
@@ -875,7 +875,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
           }}
           className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
             riskFilter === 'HEALTHY'
-              ? 'bg-emerald-600 text-white'
+              ? 'bg-emerald-700 text-white'
               : 'bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 border border-emerald-500/30'
           }`}
         >
@@ -921,7 +921,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
                   <td colSpan={9} className="py-10 text-center text-slate-400">
                     <Package className="w-8 h-8 text-slate-600 mx-auto mb-2" />
                     <p className="font-semibold">No products match current forecast filter</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">Try adjusting the risk filter or search keywords</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Try adjusting the risk filter or search keywords</p>
                   </td>
                 </tr>
               ) : (
@@ -1053,7 +1053,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
                         <div className="flex flex-col items-center">
                           <span
                             className={`font-mono font-bold text-sm ${
-                              item.recommendedReorderQty > 0 ? 'text-emerald-400' : 'text-slate-500'
+                              item.recommendedReorderQty > 0 ? 'text-emerald-400' : 'text-slate-400'
                             }`}
                           >
                             +{item.recommendedReorderQty}
@@ -1193,7 +1193,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
           {/* Recharts Canvas */}
           <div className="h-72 w-full pt-2">
             {!isMounted ? (
-              <div className="h-full flex items-center justify-center text-slate-500 text-xs">
+              <div className="h-full flex items-center justify-center text-slate-400 text-xs">
                 Rendering projection models...
               </div>
             ) : (
@@ -1273,7 +1273,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
             <div className="bg-slate-800/20 border border-slate-800 rounded-xl p-8 text-center text-slate-400">
               <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
               <p className="font-bold text-white">All Products Currently Have Adequate Stock Coverage</p>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-400 mt-1">
                 No items are below the Reorder Point or within the {leadTimeDays}-day delivery lead time window.
               </p>
             </div>
@@ -1312,7 +1312,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
                       id={`create-po-btn-${group.supplierId}`}
                       disabled={isSubmittingPO}
                       onClick={() => handleGenerateSystemPO(group)}
-                      className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold transition flex items-center gap-2 shadow-xs"
+                      className="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold transition flex items-center gap-2 shadow-xs"
                     >
                       {isSubmittingPO ? (
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -1445,7 +1445,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
               <button
                 disabled={isProcessingRestock}
                 onClick={handleExecuteQuickRestock}
-                className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-bold flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white font-bold flex items-center gap-1.5"
               >
                 {isProcessingRestock ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                 <span>Confirm Restock (+{restockAmount})</span>

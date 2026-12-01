@@ -418,7 +418,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition shadow-lg shadow-sky-950"
+                  className="flex-1 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold transition shadow-lg shadow-sky-950"
                 >
                   Verify & Unlock
                 </button>
@@ -518,7 +518,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                           }}
                           className={`px-3 py-1 rounded-lg font-bold text-[11px] transition flex items-center gap-1.5 ${
                             isEncrypted
-                              ? 'bg-sky-600 text-white shadow-xs'
+                              ? 'bg-sky-700 text-white shadow-xs'
                               : 'text-slate-400 hover:text-white'
                           }`}
                         >
@@ -533,7 +533,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                           }}
                           className={`px-3 py-1 rounded-lg font-bold text-[11px] transition flex items-center gap-1.5 ${
                             !isEncrypted
-                              ? 'bg-amber-600 text-white shadow-xs'
+                              ? 'bg-amber-700 text-white shadow-xs'
                               : 'text-slate-400 hover:text-white'
                           }`}
                         >
@@ -614,7 +614,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                                 <strong className="text-amber-400">Basic</strong>
                               )}
                             </span>
-                            <span className="text-slate-500">Zero server knowledge</span>
+                            <span className="text-slate-400">Zero server knowledge</span>
                           </div>
                         )}
                       </div>
@@ -685,7 +685,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                             className={`p-2 rounded-xl border text-left flex items-center justify-between transition ${
                               isSelected
                                 ? 'bg-sky-500/10 border-sky-500/50 text-white'
-                                : 'bg-slate-950 border-slate-800 text-slate-500 hover:border-slate-700'
+                                : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
                             }`}
                           >
                             <span className="font-mono text-[11px] truncate capitalize">
@@ -693,7 +693,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                             </span>
                             <span
                               className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${
-                                isSelected ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-800 text-slate-500'
+                                isSelected ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-800 text-slate-400'
                               }`}
                             >
                               {count}
@@ -729,7 +729,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                         <button
                           type="button"
                           onClick={() => downloadBackupFile(successPayload.jsonString, successPayload.filename)}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+                          className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
                         >
                           <Download className="w-3.5 h-3.5" /> Download Again
                         </button>
@@ -773,7 +773,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                           className="hidden"
                         />
                       </label>
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-[11px] text-slate-400">
                         {verifyFileContent ? 'File loaded successfully' : 'No file chosen'}
                       </span>
                     </div>
@@ -796,7 +796,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                     type="button"
                     onClick={handleVerifyArchive}
                     disabled={isVerifying || !verifyFileContent}
-                    className="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-bold text-xs transition flex items-center justify-center gap-2"
+                    className="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white font-bold text-xs transition flex items-center justify-center gap-2"
                   >
                     {isVerifying ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -884,7 +884,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
 
             {/* Modal Footer */}
             <div className="p-4 border-t border-slate-800 bg-slate-950/90 flex items-center justify-between">
-              <div className="text-[11px] text-slate-500">
+              <div className="text-[11px] text-slate-400">
                 {exportStep ? (
                   <span className="flex items-center gap-2 text-sky-400">
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -913,7 +913,7 @@ export const ExportArchiveModal: React.FC<ExportArchiveModalProps> = ({
                     type="button"
                     onClick={handleExecuteExport}
                     disabled={isExporting}
-                    className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-sky-950"
+                    className="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-sky-950"
                   >
                     {isExporting ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />

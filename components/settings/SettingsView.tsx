@@ -14,10 +14,6 @@ import {
   Download,
   Lock,
   FileCheck,
-<<<<<<< HEAD
-=======
-  Archive,
->>>>>>> c38c598 (feat: remove fake sync — label data as device-local, show real SW status)
   Wifi,
   WifiOff,
 } from 'lucide-react';

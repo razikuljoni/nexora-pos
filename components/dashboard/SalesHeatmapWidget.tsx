@@ -166,7 +166,7 @@ export const SalesHeatmapWidget: React.FC<SalesHeatmapWidgetProps> = ({
             onClick={() => setMetric('revenue')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
               metric === 'revenue'
-                ? 'bg-amber-600 text-white shadow-xs'
+                ? 'bg-amber-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -177,7 +177,7 @@ export const SalesHeatmapWidget: React.FC<SalesHeatmapWidgetProps> = ({
             onClick={() => setMetric('orders')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
               metric === 'orders'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-emerald-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -211,7 +211,7 @@ export const SalesHeatmapWidget: React.FC<SalesHeatmapWidgetProps> = ({
             <span className="text-emerald-400 font-medium font-mono">{hoveredCell.orders} orders</span>
           </div>
         ) : (
-          <div className="text-[11px] text-slate-500 flex items-center gap-1">
+          <div className="text-[11px] text-slate-400 flex items-center gap-1">
             <Info className="w-3.5 h-3.5 text-slate-600" />
             <span>Hover on any cell to view detailed hourly breakdown</span>
           </div>
@@ -274,7 +274,7 @@ export const SalesHeatmapWidget: React.FC<SalesHeatmapWidgetProps> = ({
       </div>
 
       {/* Heatmap Intensity Legend */}
-      <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-800/80">
+      <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
         <div className="flex items-center gap-1.5">
           <span>Low Activity</span>
           <div className="flex items-center gap-1">

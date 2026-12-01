@@ -127,7 +127,7 @@ export const SalesChartWidget: React.FC<SalesChartWidgetProps> = ({
 
   if (!isMounted) {
     return (
-      <div className="h-64 flex items-center justify-center text-slate-500 text-xs">
+      <div className="h-64 flex items-center justify-center text-slate-400 text-xs">
         Loading sales chart metrics...
       </div>
     );
@@ -144,7 +144,7 @@ export const SalesChartWidget: React.FC<SalesChartWidgetProps> = ({
             onClick={() => setMetricMode('both')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
               metricMode === 'both'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -155,7 +155,7 @@ export const SalesChartWidget: React.FC<SalesChartWidgetProps> = ({
             onClick={() => setMetricMode('revenue')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
               metricMode === 'revenue'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -166,7 +166,7 @@ export const SalesChartWidget: React.FC<SalesChartWidgetProps> = ({
             onClick={() => setMetricMode('orders')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
               metricMode === 'orders'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-emerald-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -216,7 +216,7 @@ export const SalesChartWidget: React.FC<SalesChartWidgetProps> = ({
           <div className="text-lg font-black font-mono text-white mt-0.5">
             {currencySymbol}{totalRevenue.toFixed(2)}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Total completed sales</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Total completed sales</div>
         </div>
 
         <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
@@ -227,7 +227,7 @@ export const SalesChartWidget: React.FC<SalesChartWidgetProps> = ({
           <div className="text-lg font-black font-mono text-emerald-400 mt-0.5">
             {totalOrders} <span className="text-xs font-normal text-slate-400">tickets</span>
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Total settled tickets</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Total settled tickets</div>
         </div>
 
         <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
@@ -238,7 +238,7 @@ export const SalesChartWidget: React.FC<SalesChartWidgetProps> = ({
           <div className="text-lg font-black font-mono text-amber-300 mt-0.5">
             {currencySymbol}{avgBasket.toFixed(2)}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Spend per customer</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Spend per customer</div>
         </div>
 
         <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
@@ -249,7 +249,7 @@ export const SalesChartWidget: React.FC<SalesChartWidgetProps> = ({
           <div className="text-lg font-black font-mono text-purple-300 mt-0.5 truncate">
             {peakDay?.dayLabel || 'N/A'}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5 font-mono truncate">
+          <div className="text-[10px] text-slate-400 mt-0.5 font-mono truncate">
             {peakDay ? `${currencySymbol}${peakDay.totalSales.toFixed(2)}` : 'No data'}
           </div>
         </div>

@@ -162,7 +162,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
           <label htmlFor="orders-search" className="sr-only">
             Search orders by receipt number, customer, or cashier
           </label>
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             id="orders-search"
             type="text"
@@ -179,7 +179,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
         {/* Mobile Orders Cards (< md) */}
         <div className="md:hidden divide-y divide-slate-800/80">
           {filteredSales.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">
+            <div className="p-8 text-center text-xs text-slate-400">
               No orders found matching your search.
             </div>
           ) : (
@@ -192,7 +192,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="font-mono font-bold text-sky-400 text-xs">{sale.orderNumber}</span>
-                      <span className="text-[10px] text-slate-500 ml-2 font-mono">
+                      <span className="text-[10px] text-slate-400 ml-2 font-mono">
                         {new Date(sale.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
@@ -280,7 +280,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       <div className="font-semibold text-white">
                         {sale.customerName || 'Walk-in Customer'}
                       </div>
-                      <div className="text-[10px] text-slate-500">By {sale.cashierName}</div>
+                      <div className="text-[10px] text-slate-400">By {sale.cashierName}</div>
                     </td>
                     <td className="p-3.5">
                       <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300">
@@ -317,7 +317,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                           sound.playClick();
                           setReceiptSale(sale);
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 text-[11px] font-semibold transition inline-flex items-center gap-1"
+                        className="min-h-6 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 text-[11px] font-semibold transition inline-flex items-center gap-1"
                         title="Print Thermal Receipt"
                       >
                         <Printer className="w-3.5 h-3.5" />
@@ -326,7 +326,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       {sale.status === 'COMPLETED' && (
                         <button
                           onClick={() => handleOpenRefundModal(sale)}
-                          className="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition inline-flex items-center gap-1"
+                          className="min-h-6 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition inline-flex items-center gap-1"
                         >
                           <RotateCcw className="w-3 h-3" />
                           Refund
@@ -382,7 +382,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] text-slate-500">Return Qty:</span>
+                        <span className="text-[10px] text-slate-400">Return Qty:</span>
                         <input
                           type="number"
                           min="0"
@@ -477,7 +477,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
               <button
                 type="submit"
                 disabled={calculatedRefundTotal <= 0}
-                className="px-6 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-rose-950"
+                className="px-6 py-2 rounded-xl bg-rose-700 hover:bg-rose-500 disabled:opacity-40 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-rose-950"
               >
                 <RotateCcw className="w-4 h-4" /> Issue Refund ({currentLocation.currencySymbol}{calculatedRefundTotal.toFixed(2)})
               </button>

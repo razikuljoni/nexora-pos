@@ -197,7 +197,7 @@ function VerifyContent() {
         <div className="bg-slate-950/90 rounded-2xl p-4.5 border border-slate-800/90 space-y-3.5 shadow-inner">
           <div className="flex justify-between items-center text-xs">
             <span className="text-slate-400 flex items-center gap-1.5">
-              <Hash className="w-3.5 h-3.5 text-slate-500" />
+              <Hash className="w-3.5 h-3.5 text-slate-400" />
               <span>Order Reference</span>
             </span>
             <span className="font-mono font-bold text-white text-sm bg-slate-900 px-2 py-0.5 rounded-lg border border-slate-800">
@@ -219,7 +219,7 @@ function VerifyContent() {
 
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-400 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                  <Calendar className="w-3.5 h-3.5 text-slate-400" />
                   <span>Transaction Time</span>
                 </span>
                 <span className="text-slate-200 font-mono text-[11px]">
@@ -229,7 +229,7 @@ function VerifyContent() {
 
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-400 flex items-center gap-1.5">
-                  <Store className="w-3.5 h-3.5 text-slate-500" />
+                  <Store className="w-3.5 h-3.5 text-slate-400" />
                   <span>Cashier</span>
                 </span>
                 <span className="text-slate-200 font-mono text-[11px]">{state.sale.cashierName}</span>

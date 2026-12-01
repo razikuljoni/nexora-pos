@@ -439,7 +439,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
               {currentLocation.currencySymbol}
               {executiveKPIs.grossSales.toFixed(2)}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">All registered orders</div>
+            <div className="text-[10px] text-slate-400 mt-0.5">All registered orders</div>
           </div>
 
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
@@ -450,7 +450,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
             <div className="text-xl font-black font-mono text-emerald-400 mt-1">
               {executiveKPIs.transactionCount}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Tickets processed</div>
+            <div className="text-[10px] text-slate-400 mt-0.5">Tickets processed</div>
           </div>
 
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
@@ -462,7 +462,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
               {currentLocation.currencySymbol}
               {executiveKPIs.avgTicket.toFixed(2)}
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">Revenue per checkout</div>
+            <div className="text-[10px] text-slate-400 mt-0.5">Revenue per checkout</div>
           </div>
 
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
@@ -473,7 +473,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
             <div className="text-xl font-black font-mono text-rose-400 mt-1">
               {executiveKPIs.lowStockCount} SKUs
             </div>
-            <div className="text-[10px] text-slate-500 mt-0.5">At or below reorder threshold</div>
+            <div className="text-[10px] text-slate-400 mt-0.5">At or below reorder threshold</div>
           </div>
         </div>
 
@@ -510,7 +510,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
                   {/* Title and Grab Handle */}
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
-                      className="p-1 text-slate-500 hover:text-slate-200 cursor-grab active:cursor-grabbing rounded-md hover:bg-slate-800 transition"
+                      className="p-1 text-slate-400 hover:text-slate-200 cursor-grab active:cursor-grabbing rounded-md hover:bg-slate-800 transition"
                       title="Click and drag to reorder this widget"
                     >
                       <GripVertical className="w-4 h-4" />
@@ -588,7 +588,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
         </div>
 
         {visibleWidgets.length === 0 && (
-          <div className="py-16 text-center text-slate-500 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col items-center justify-center gap-3">
+          <div className="py-16 text-center text-slate-400 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col items-center justify-center gap-3">
             <Info className="w-8 h-8 text-sky-400" />
             <div className="font-bold text-white text-sm">All dashboard widgets are currently hidden</div>
             <p className="text-xs text-slate-400 max-w-sm">
@@ -597,7 +597,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
             <button
               type="button"
               onClick={handleResetLayout}
-              className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition cursor-pointer shadow-md shadow-sky-950"
+              className="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold transition cursor-pointer shadow-md shadow-sky-950"
             >
               Reset to Default Layout
             </button>
@@ -634,7 +634,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
                   className="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="p-1 text-slate-500">{getWidgetIcon(widget.iconName)}</div>
+                    <div className="p-1 text-slate-400">{getWidgetIcon(widget.iconName)}</div>
                     <div className="truncate">
                       <div className="text-white font-semibold truncate">{widget.title}</div>
                       <div className="text-[10px] text-slate-400">
@@ -702,7 +702,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCustomizeModalOpen(false)}
-                className="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition cursor-pointer"
+                className="px-4 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold transition cursor-pointer"
               >
                 Close
               </button>

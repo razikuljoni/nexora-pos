@@ -170,21 +170,21 @@ export const ThermalPrintPreviewModal: React.FC<ThermalPrintPreviewModalProps> =
           {/* Job Specifications Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <div className="p-2.5 bg-slate-950 border border-slate-800/80 rounded-xl">
-              <div className="text-[10px] text-slate-500 uppercase font-semibold">Job ID</div>
+              <div className="text-[10px] text-slate-400 uppercase font-semibold">Job ID</div>
               <div className="font-mono text-slate-300 truncate mt-0.5">{job.id}</div>
             </div>
             <div className="p-2.5 bg-slate-950 border border-slate-800/80 rounded-xl">
-              <div className="text-[10px] text-slate-500 uppercase font-semibold">Created Time</div>
+              <div className="text-[10px] text-slate-400 uppercase font-semibold">Created Time</div>
               <div className="font-mono text-slate-300 mt-0.5">
                 {new Date(job.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </div>
             </div>
             <div className="p-2.5 bg-slate-950 border border-slate-800/80 rounded-xl">
-              <div className="text-[10px] text-slate-500 uppercase font-semibold">Job Type</div>
+              <div className="text-[10px] text-slate-400 uppercase font-semibold">Job Type</div>
               <div className="font-mono text-sky-400 mt-0.5">{job.type}</div>
             </div>
             <div className="p-2.5 bg-slate-950 border border-slate-800/80 rounded-xl">
-              <div className="text-[10px] text-slate-500 uppercase font-semibold">Copies</div>
+              <div className="text-[10px] text-slate-400 uppercase font-semibold">Copies</div>
               <div className="font-mono text-slate-300 mt-0.5">{job.copies || 1} copy</div>
             </div>
           </div>
@@ -223,7 +223,7 @@ export const ThermalPrintPreviewModal: React.FC<ThermalPrintPreviewModalProps> =
                 }`}
               >
                 {/* Top Perforation Simulation */}
-                <div className="border-b border-dashed border-slate-400/80 pb-2 mb-2 text-center text-[9px] text-slate-500">
+                <div className="border-b border-dashed border-slate-400/80 pb-2 mb-2 text-center text-[9px] text-slate-400">
                   --- THERMAL RECEIPT TEAR LINE ---
                 </div>
 
@@ -234,7 +234,7 @@ export const ThermalPrintPreviewModal: React.FC<ThermalPrintPreviewModalProps> =
 
                 {/* Bottom Barcode / Verification Placeholder */}
                 <div className="border-t border-dashed border-slate-400/80 pt-2 mt-3 text-center space-y-1">
-                  <div className="text-[9px] text-slate-500 font-mono">
+                  <div className="text-[9px] text-slate-400 font-mono">
                     TERMINAL ID: REG-01 • QUEUE REF: {job.id}
                   </div>
                   <div className="flex justify-center py-1">
@@ -281,7 +281,7 @@ export const ThermalPrintPreviewModal: React.FC<ThermalPrintPreviewModalProps> =
               type="button"
               onClick={handleRetry}
               disabled={isRetrying}
-              className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg shadow-sky-950"
+              className="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg shadow-sky-950"
             >
               <RotateCw className={`w-4 h-4 ${isRetrying ? 'animate-spin' : ''}`} />
               {isRetrying ? 'Retrying Dispatch...' : 'Retry Print Job'}

@@ -49,7 +49,7 @@ export const HeldOrdersDrawer: React.FC<HeldOrdersDrawerProps> = ({
         {/* Tickets List */}
         <div className="p-4 overflow-y-auto flex-1 space-y-3">
           {heldOrders.length === 0 ? (
-            <div className="h-64 flex flex-col items-center justify-center text-center p-6 text-slate-500 space-y-2">
+            <div className="h-64 flex flex-col items-center justify-center text-center p-6 text-slate-400 space-y-2">
               <ShoppingBag className="w-10 h-10 stroke-1 text-slate-600" />
               <div className="text-sm font-medium text-slate-400">No held orders on this terminal</div>
               <p className="text-xs max-w-xs">
@@ -85,7 +85,7 @@ export const HeldOrdersDrawer: React.FC<HeldOrdersDrawerProps> = ({
                 </div>
 
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[11px] text-slate-500 flex items-center gap-1">
+                  <span className="text-[11px] text-slate-400 flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     Held {new Date(order.heldAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
@@ -106,7 +106,7 @@ export const HeldOrdersDrawer: React.FC<HeldOrdersDrawerProps> = ({
                         sound.playClick();
                         onResume(order);
                       }}
-                      className="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
+                      className="px-3.5 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
                     >
                       <Play className="w-3.5 h-3.5" />
                       Resume Cart

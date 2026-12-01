@@ -392,7 +392,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                     sound.playClick();
                     onClose();
                   }}
-                  className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white transition shadow-md shadow-sky-950"
+                  className="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-xs font-bold text-white transition shadow-md shadow-sky-950"
                 >
                   Done & View Inventory
                 </button>
@@ -583,7 +583,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                             </td>
                             <td className="p-2.5 font-bold text-white">
                               <div>{r.sku}</div>
-                              {r.barcode && <div className="text-[10px] text-slate-500 font-normal">{r.barcode}</div>}
+                              {r.barcode && <div className="text-[10px] text-slate-400 font-normal">{r.barcode}</div>}
                             </td>
                             <td className="p-2.5 font-sans">
                               <div className="font-semibold text-white">{r.name}</div>
@@ -607,7 +607,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                               {isUpdate ? (
                                 <span className="flex items-center gap-1 font-semibold">
                                   <span className="text-slate-400">{currentQty}</span>
-                                  <ArrowRight className="w-3 h-3 text-slate-500" />
+                                  <ArrowRight className="w-3 h-3 text-slate-400" />
                                   <span className={delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
                                     {targetQty} ({delta >= 0 ? `+${delta}` : delta})
                                   </span>
@@ -628,7 +628,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                   </table>
                 </div>
                 {rawRows.length > 50 && (
-                  <div className="text-[10px] text-slate-500 text-right">
+                  <div className="text-[10px] text-slate-400 text-right">
                     Showing first 50 of {rawRows.length} total rows.
                   </div>
                 )}
@@ -656,7 +656,7 @@ export const BulkImportModal: React.FC<BulkImportModalProps> = ({
                 id="execute-bulk-import-btn"
                 onClick={handleExecuteImport}
                 disabled={isProcessing}
-                className="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-sky-950 disabled:opacity-50"
+                className="px-6 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-sky-950 disabled:opacity-50"
               >
                 {isProcessing ? (
                   <>
