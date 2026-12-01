@@ -397,7 +397,7 @@ Thank you for your visit!
                   <div className="text-[10px] text-slate-700 leading-snug">{location.address}</div>
                   <div className="text-[10px] text-slate-700">TEL: {location.phone}</div>
                   <div className="text-[9px] text-slate-400 font-mono">
-                    TAX REG: VAT-{location.id.slice(0, 4).toUpperCase()}-9902
+                    TAX REG: VAT-{location.code}
                   </div>
                 </div>
 

@@ -122,7 +122,7 @@ export const QuickActionsFloatingMenu: React.FC<QuickActionsFloatingMenuProps> =
   return (
     <div
       id="pos-quick-actions-floating-container"
-      className="fixed bottom-5 right-5 lg:bottom-6 lg:right-6 z-40 flex flex-col items-end"
+      className="fixed bottom-32 right-4 z-40 flex flex-col items-end lg:bottom-6 lg:left-5 lg:right-auto lg:items-start"
     >
       {/* Floating Menu Popover Panel */}
       {isOpen && (

@@ -234,9 +234,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     <div className="font-bold text-xs text-white">{loc.name}</div>
                     <div className="text-[10px] text-slate-400 mt-0.5">{loc.address}</div>
                   </div>
-                  <div className="text-right shrink-0">
-                    <span className="text-xs font-mono font-bold text-emerald-400">{loc.currencySymbol}</span>
-                    <div className="text-[10px] text-slate-400">Tax: {(loc.taxRate * 100).toFixed(2)}%</div>
+                  <div className="text-right text-[11px] font-mono">
+                    <span className="text-slate-400">Tax: {(loc.taxRate * 100).toFixed(2)}%</span>
                   </div>
                 </button>
               );

@@ -749,7 +749,10 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                 <div className="text-center border-b border-dashed border-slate-300 pb-2">
                   <div className="font-black text-sm uppercase">NEXORA POS — Z-REPORT</div>
                   <div className="text-[10px] text-slate-600">{currentLocation.name}</div>
-                  <div className="text-[10px] text-slate-600">Shift #{selectedZReportShift.id.slice(-8)}</div>
+                  <div className="text-[10px] text-slate-600">
+                    Shift · {selectedZReportShift.registerId} · opened{' '}
+                    {new Date(selectedZReportShift.openedAt).toLocaleDateString()}
+                  </div>
                 </div>
 
                 <div className="space-y-1 text-[11px] border-b border-dashed border-slate-300 pb-2">
@@ -872,7 +875,7 @@ ${selectedZReportShift.variance !== null ? 'Reconciled — Variance Computed' : 
                   printService
                     .enqueuePrintJob({
                       type: 'Z_REPORT',
-                      title: `Shift Z-Report #${selectedZReportShift.id.slice(0, 8)}`,
+                      title: `Shift Z-Report ${selectedZReportShift.id}`,
                       status: 'COMPLETED',
                       completedAt: new Date().toISOString(),
                       printerName: 'Epson TM-T88VI (Network 80mm)',

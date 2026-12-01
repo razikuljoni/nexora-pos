@@ -279,13 +279,26 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
     );
   };
 
-  // Cart Calculations
-  const subtotalBeforeDiscounts = cartItems.reduce((acc, it) => acc + it.unitPrice * it.quantity, 0);
-  const lineDiscountTotal = cartItems.reduce((acc, it) => acc + it.discountAmount, 0);
-  const cartLevelDiscountAmt = ((subtotalBeforeDiscounts - lineDiscountTotal) * wholeCartDiscountPercent) / 100;
-  const totalDiscounts = lineDiscountTotal + cartLevelDiscountAmt;
+  // Cart Calculations — every money value is rounded to 2 decimals
+  const subtotalBeforeDiscounts = Number(
+    cartItems.reduce((acc, it) => acc + it.unitPrice * it.quantity, 0).toFixed(2)
+  );
+  const lineDiscountTotal = Number(
+    cartItems.reduce((acc, it) => acc + it.discountAmount, 0).toFixed(2)
+  );
+  const subtotalAfterLineDiscounts = Math.max(0, subtotalBeforeDiscounts - lineDiscountTotal);
+  const cartLevelDiscountAmt = Number(
+    ((subtotalAfterLineDiscounts * wholeCartDiscountPercent) / 100).toFixed(2)
+  );
+  const totalDiscounts = Number((lineDiscountTotal + cartLevelDiscountAmt).toFixed(2));
   const subtotalAfterDiscounts = Math.max(0, subtotalBeforeDiscounts - totalDiscounts);
-  const totalTax = cartItems.reduce((acc, it) => acc + it.taxAmount, 0);
+
+  // Tax is charged AFTER all discounts. Line discounts are already baked into
+  // each item's taxAmount, so scale that by the remaining cart-level discount.
+  const taxBeforeCartDiscount = cartItems.reduce((acc, it) => acc + it.taxAmount, 0);
+  const taxableRatio =
+    subtotalAfterLineDiscounts > 0 ? subtotalAfterDiscounts / subtotalAfterLineDiscounts : 0;
+  const totalTax = Number((taxBeforeCartDiscount * taxableRatio).toFixed(2));
   const grandTotal = Number((subtotalAfterDiscounts + totalTax).toFixed(2));
 
   // Hold Order Action
@@ -695,6 +708,9 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                           <img
                             src={prod.image}
                             alt={prod.name}
+                            width={400}
+                            height={400}
+                            loading="lazy"
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                           />
