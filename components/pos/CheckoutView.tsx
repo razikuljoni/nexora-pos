@@ -33,6 +33,7 @@ import type {
 } from '@/lib/types';
 import { sound } from '@/lib/audio';
 import { completeSale, holdCurrentOrder, deleteHeldOrder } from '@/lib/services/posService';
+import { loadAppState, saveAppState } from '@/lib/services/persistenceService';
 import { db } from '@/lib/db';
 import { ModifierModal } from './ModifierModal';
 import { ScannerModal } from './ScannerModal';
@@ -97,6 +98,45 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
   const [showConfetti, setShowConfetti] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // Cart persistence: restore on mount, save on change (survives reload)
+  const cartHydratedRef = useRef(false);
+
+  useEffect(() => {
+    let ignore = false;
+    (async () => {
+      const saved = await loadAppState<{
+        cartItems: CartItem[];
+        orderType: 'COUNTER' | 'DINE_IN' | 'TAKEAWAY' | 'DELIVERY';
+        tableNumber: string;
+        wholeCartDiscountPercent: number;
+        selectedCustomer?: Customer;
+      }>('checkout_cart');
+      if (ignore) return;
+      if (saved) {
+        if (Array.isArray(saved.cartItems) && saved.cartItems.length > 0) setCartItems(saved.cartItems);
+        if (saved.orderType) setOrderType(saved.orderType);
+        if (saved.tableNumber) setTableNumber(saved.tableNumber);
+        if (saved.wholeCartDiscountPercent) setWholeCartDiscountPercent(saved.wholeCartDiscountPercent);
+        if (saved.selectedCustomer) setSelectedCustomer(saved.selectedCustomer);
+      }
+      cartHydratedRef.current = true;
+    })();
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!cartHydratedRef.current) return;
+    saveAppState('checkout_cart', {
+      cartItems,
+      orderType,
+      tableNumber,
+      wholeCartDiscountPercent,
+      selectedCustomer,
+    });
+  }, [cartItems, orderType, tableNumber, wholeCartDiscountPercent, selectedCustomer]);
 
   // Filter products by mode, category, search tokens
   const filteredProducts = useMemo(() => {

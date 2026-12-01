@@ -411,3 +411,10 @@ export interface PrintJob {
     verificationUrl?: string;
   };
 }
+
+// Single-keyed record for UI/session state that must survive a page reload
+export interface AppStateRecord {
+  id: string;
+  value: unknown;
+  updatedAt: string;
+}

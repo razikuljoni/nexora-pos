@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   ShoppingBag,
   Clock,
@@ -25,6 +25,7 @@ import { db } from '@/lib/db';
 import { seedDatabase, INITIAL_LOCATIONS, INITIAL_REGISTERS, INITIAL_USERS } from '@/lib/mockData';
 import { sound } from '@/lib/audio';
 import { syncEngine, syncOutbox } from '@/lib/services/syncService';
+import { loadAppState, saveAppState } from '@/lib/services/persistenceService';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { motion, AnimatePresence } from 'motion/react';
 import type {
@@ -91,9 +92,72 @@ export default function NexoraPOSApp() {
   const [pendingInventoryAction, setPendingInventoryAction] = useState<{ action: string; payload?: any; timestamp: number } | null>(null);
   const [commandToast, setCommandToast] = useState<{ message: string; id: number } | null>(null);
 
+  // PIN challenge state for switching the active cashier
+  const [pinSwitchTarget, setPinSwitchTarget] = useState<StaffUser | null>(null);
+  const [pinInput, setPinInput] = useState('');
+  const [pinError, setPinError] = useState<string | null>(null);
+
+  const handleSwitchUser = useCallback(
+    (user: StaffUser) => {
+      if (user.id === currentUser.id) return;
+      sound.playClick();
+      setPinSwitchTarget(user);
+      setPinInput('');
+      setPinError(null);
+    },
+    [currentUser.id]
+  );
+
+  const handlePinSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pinSwitchTarget) return;
+    if (pinInput === pinSwitchTarget.pin) {
+      setCurrentUser(pinSwitchTarget);
+      sound.playSuccess();
+      showToast(`Active cashier: ${pinSwitchTarget.name} (${pinSwitchTarget.role})`);
+      setPinSwitchTarget(null);
+      setPinInput('');
+      setPinError(null);
+    } else {
+      sound.playError();
+      setPinError('Incorrect PIN. Access denied.');
+    }
+  };
+
   const { isInstallable, install } = usePWAInstall();
 
   const isActuallyOffline = isSimulatedOffline || !isBrowserOnline;
+
+  // Settings persistence: mode, cashier, location, register survive reload
+  const settingsHydratedRef = useRef(false);
+
+  useEffect(() => {
+    let ignore = false;
+    (async () => {
+      const saved = await loadAppState<{
+        businessMode: BusinessMode;
+        currentUser: StaffUser;
+        currentLocation: Location;
+        currentRegister: Register;
+      }>('app_settings');
+      if (ignore) return;
+      if (saved) {
+        if (saved.businessMode) setBusinessMode(saved.businessMode);
+        if (saved.currentUser) setCurrentUser(saved.currentUser);
+        if (saved.currentLocation) setCurrentLocation(saved.currentLocation);
+        if (saved.currentRegister) setCurrentRegister(saved.currentRegister);
+      }
+      settingsHydratedRef.current = true;
+    })();
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!settingsHydratedRef.current) return;
+    saveAppState('app_settings', { businessMode, currentUser, currentLocation, currentRegister });
+  }, [businessMode, currentUser, currentLocation, currentRegister]);
 
   // Load / Refresh Data from IndexedDB
   const refreshData = useCallback(async () => {
@@ -332,9 +396,7 @@ export default function NexoraPOSApp() {
         sound.playClick();
         showToast('Opened Manager Analytics Dashboard');
       } else if (actionId === 'SWITCH_USER' && payload?.user) {
-        setCurrentUser(payload.user);
-        sound.playClick();
-        showToast(`Active cashier: ${payload.user.name} (${payload.user.role})`);
+        handleSwitchUser(payload.user);
       } else if (actionId === 'ADD_NEW_PRODUCT') {
         setActiveTab('inventory');
         setPendingInventoryAction({ action: 'ADD_NEW_PRODUCT', timestamp: Date.now() });
@@ -361,6 +423,7 @@ export default function NexoraPOSApp() {
       showToast,
       refreshData,
       toggleSound,
+      handleSwitchUser,
     ]
   );
 
@@ -789,7 +852,7 @@ export default function NexoraPOSApp() {
                 onSetBusinessMode={mode => setBusinessMode(mode)}
                 onSwitchLocation={loc => setCurrentLocation(loc)}
                 onSwitchRegister={reg => setCurrentRegister(reg)}
-                onSwitchUser={usr => setCurrentUser(usr)}
+                onSwitchUser={handleSwitchUser}
                 onRefreshData={refreshData}
               />
             )}
@@ -829,6 +892,60 @@ export default function NexoraPOSApp() {
             <Sparkles className="w-4 h-4 text-sky-400 shrink-0 animate-pulse" />
             <span>{commandToast.message}</span>
           </div>
+        </div>
+      )}
+
+      {/* Cashier Switch PIN Challenge */}
+      {pinSwitchTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+          <form onSubmit={handlePinSubmit} className="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden">
+            <div className="p-5 border-b border-slate-800 bg-slate-950/80 text-center space-y-1.5">
+              <h2 className="text-sm font-bold text-white">Enter PIN to switch cashier</h2>
+              <p className="text-xs text-slate-400">
+                Switching to <span className="text-sky-300 font-semibold">{pinSwitchTarget.name}</span> ({pinSwitchTarget.role})
+              </p>
+            </div>
+
+            <div className="p-5 space-y-3">
+              <input
+                type="password"
+                inputMode="numeric"
+                autoFocus
+                value={pinInput}
+                onChange={e => {
+                  setPinInput(e.target.value);
+                  setPinError(null);
+                }}
+                placeholder="••••"
+                aria-label="Cashier PIN"
+                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-3 text-center text-lg font-mono font-bold tracking-[0.4em] text-white focus:outline-hidden focus:border-sky-500"
+              />
+              {pinError && (
+                <p className="text-xs text-rose-400 text-center font-semibold">{pinError}</p>
+              )}
+            </div>
+
+            <div className="p-4 border-t border-slate-800 bg-slate-950/80 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setPinSwitchTarget(null);
+                  setPinInput('');
+                  setPinError(null);
+                }}
+                className="px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:bg-slate-800 text-xs"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={pinInput.length === 0}
+                className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-40 text-white text-xs font-bold"
+              >
+                Confirm Switch
+              </button>
+            </div>
+          </form>
         </div>
       )}
 
