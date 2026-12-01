@@ -159,8 +159,12 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
       {/* Search Bar */}
       <div className="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl">
         <div className="relative">
+          <label htmlFor="orders-search" className="sr-only">
+            Search orders by receipt number, customer, or cashier
+          </label>
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <input
+            id="orders-search"
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}

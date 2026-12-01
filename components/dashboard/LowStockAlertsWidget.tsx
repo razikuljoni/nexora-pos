@@ -219,8 +219,12 @@ export const LowStockAlertsWidget: React.FC<LowStockAlertsWidgetProps> = ({
       {/* Filter and Search Bar */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative flex-1 min-w-[160px]">
+          <label htmlFor="low-stock-search" className="sr-only">
+            Search low stock items by SKU or name
+          </label>
           <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
+            id="low-stock-search"
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}

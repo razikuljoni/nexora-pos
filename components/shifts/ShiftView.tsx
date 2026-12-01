@@ -264,9 +264,9 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
           <div className="grid lg:grid-cols-3 gap-5">
             {/* Shift Summary Card */}
             <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Shift Metadata
-              </h3>
+              </h2>
               <div className="space-y-2 text-xs divide-y divide-slate-800/80">
                 <div className="flex justify-between py-1.5">
                   <span className="text-slate-400">Cashier:</span>
@@ -297,9 +297,9 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
             {/* Cash Movements Ledger */}
             <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Shift Cash Movement Ledger ({cashMovements.length})
-                </h3>
+                </h2>
                 <span className="text-xs text-slate-500">Immutable drawer events</span>
               </div>
 

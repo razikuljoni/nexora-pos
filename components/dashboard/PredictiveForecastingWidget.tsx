@@ -920,8 +920,12 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
 
           {/* Search Input */}
           <div className="relative w-full sm:w-48">
+            <label htmlFor="forecast-search" className="sr-only">
+              Search forecast by SKU or product name
+            </label>
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
+              id="forecast-search"
               type="text"
               placeholder="Search SKU / name..."
               value={searchQuery}

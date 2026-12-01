@@ -380,12 +380,12 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
               <LayoutDashboard className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-sm font-black text-white flex items-center gap-2">
+              <h1 className="text-sm font-black text-white flex items-center gap-2">
                 <span>Manager Analytics & Widget Control</span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
                   Customizable Dashboard
                 </span>
-              </div>
+              </h1>
               <div className="text-[11px] text-slate-400">
                 Drag and drop cards to rearrange widgets • Layout persists in local storage
               </div>
@@ -521,9 +521,9 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="text-xs font-bold text-white truncate flex items-center gap-1.5">
+                      <h2 className="text-xs font-bold text-white truncate flex items-center gap-1.5">
                         <span>{widget.title}</span>
-                      </h3>
+                      </h2>
                       <p className="text-[10px] text-slate-400 truncate hidden sm:block">
                         {widget.subtitle}
                       </p>

@@ -616,8 +616,12 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row items-center gap-3 bg-slate-900 border border-slate-800 p-3.5 rounded-2xl">
         <div className="relative flex-1 w-full">
+          <label htmlFor="inventory-search" className="sr-only">
+            Search catalog by name, SKU, or barcode
+          </label>
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <input
+            id="inventory-search"
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
@@ -627,7 +631,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         </div>
 
         {/* Category Select */}
+        <label htmlFor="inventory-category-filter" className="sr-only">
+          Filter by category
+        </label>
         <select
+          id="inventory-category-filter"
           value={selectedCategory}
           onChange={e => setSelectedCategory(e.target.value)}
           className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-hidden"
@@ -641,7 +649,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         </select>
 
         {/* Active Stock Filter Selector */}
+        <label htmlFor="inventory-stock-filter" className="sr-only">
+          Filter by stock status
+        </label>
         <select
+          id="inventory-stock-filter"
           value={stockFilter}
           onChange={e => {
             sound.playClick();
@@ -1244,10 +1256,14 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                <label
+                  htmlFor="adjust-reason-select"
+                  className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"
+                >
                   Adjustment Reason Code *
                 </label>
                 <select
+                  id="adjust-reason-select"
                   value={adjustReason}
                   onChange={e => setAdjustReason(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-hidden"
@@ -1336,10 +1352,14 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-400 uppercase tracking-wider mb-1">
+                  <label
+                    htmlFor="new-product-category"
+                    className="block font-bold text-slate-400 uppercase tracking-wider mb-1"
+                  >
                     Category *
                   </label>
                   <select
+                    id="new-product-category"
                     value={newCategory}
                     onChange={e => setNewCategory(e.target.value)}
                     className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-hidden"
