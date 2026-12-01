@@ -88,36 +88,43 @@ NEXORA POS is a progressive web application (PWA) designed for retail, grocery, 
 │   └── sitemap.ts                # Production sitemap generator
 │
 ├── components/                   # Modular React UI Components
-│   ├── cart/                     # Shopping cart, line modifiers, tenders
-│   ├── cash/                     # Cash drawer, shift management, float logs
-│   ├── customers/                # Customer directory, loyalty, store credit
+│   ├── command/                  # Global command palette (Ctrl/Cmd+K)
 │   ├── dashboard/                # Manager Analytics & Widget Control
 │   │   ├── PredictiveForecastingWidget.tsx  # Seasonality & PO demand engine
 │   │   ├── SalesChartWidget.tsx             # Sales velocity chart
 │   │   ├── SalesHeatmapWidget.tsx           # Thermal traffic heatmap
 │   │   ├── LowStockAlertsWidget.tsx         # Real-time stock alerts
 │   │   ├── CategoryBreakdownWidget.tsx      # Department revenue shares
-│   │   ├── RegisterPulseWidget.tsx          # Till cash pulse & sync health
+│   │   ├── RegisterPulseWidget.tsx          # Till cash pulse & local data health
 │   │   └── ManagerDashboardView.tsx         # Dashboard layout orchestrator
 │   ├── inventory/                # SKU catalog, stock ledger, transfers, POs
-│   ├── pos/                      # Catalog grid, category pills, search bar
-│   ├── receipts/                 # Thermal receipt preview & QR generator
-│   └── ui/                       # Shared navigation, modals, badges, inputs
+│   ├── offline/                  # Offline confidence & local diagnostics
+│   ├── orders/                   # Transaction history, refunds, sales chart
+│   ├── pos/                      # Checkout terminal: cart, payment, receipts
+│   ├── settings/                 # Settings, print queue, encrypted backup
+│   └── shifts/                   # Shift open/close, cash drawer, Z-reports
 │
 ├── hooks/                        # Custom React Hooks
-│   ├── useBarcodeScanner.ts      # Hardware keyboard-wedge scanner listener
-│   └── useKeyboardShortcuts.ts   # POS terminal hotkey handlers
+│   ├── use-mobile.ts             # Viewport breakpoint detection
+│   └── usePWAInstall.ts          # beforeinstallprompt install helper
 │
 ├── lib/                          # Core Business Logic & Infrastructure
 │   ├── audio.ts                  # Audio feedback synthesizers (clicks/alerts)
+│   ├── catalogImages.ts          # Curated product imagery & SVG placeholders
 │   ├── db.ts                     # Dexie IndexedDB database & schema tables
-│   ├── mockData.ts               # Seed catalog, suppliers, and sample sales
+│   ├── mockData.ts               # Seed catalog, users, and sample sales
 │   ├── types.ts                  # Complete TypeScript domain interfaces
+│   ├── utils.ts                  # Shared helpers
 │   └── services/                 # ACID domain transaction services
-│       ├── cashService.ts        # Shift floats, safe drops & reconciliation
+│       ├── backupService.ts      # Encrypted JSON archive export/import
 │       ├── inventoryService.ts   # Double-entry inventory ledger & POs
-│       ├── receiptService.ts     # Receipt formatting & verification hashing
-│       └── salesService.ts       # Atomic checkout & sale completion
+│       ├── persistenceService.ts # Reload-surviving UI state (Dexie)
+│       ├── pinAuth.ts            # PBKDF2 staff PIN verification
+│       ├── posService.ts         # Atomic checkout, holds & refunds
+│       ├── printService.ts       # Thermal print queue & spooler
+│       ├── receiptHash.ts        # SHA-256 receipt integrity signature
+│       ├── shiftService.ts       # Shift floats, safe drops & reconciliation
+│       └── syncService.ts        # Local outbox status (device-local only)
 │
 ├── public/                       # Static Assets & PWA Icons
 │   ├── apple-touch-icon.png      # iOS home screen icon
@@ -141,21 +148,21 @@ NEXORA POS is a progressive web application (PWA) designed for retail, grocery, 
 
 ### Local Development
 ```bash
-# 1. Install dependencies
-npm install
+# 1. Install dependencies (pnpm only — pnpm-lock.yaml is the lockfile)
+pnpm install
 
 # 2. Start development server on port 3000
-npm run dev
+pnpm dev
 ```
 Visit [http://localhost:3000](http://localhost:3000).
 
 ### Build for Production
 ```bash
 # Compile and build standalone application
-npm run build
+pnpm build
 
 # Start production server
-npm run start
+pnpm start
 ```
 
 ### Run with Docker

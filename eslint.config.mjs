@@ -7,5 +7,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default defineConfig([{
+    // Build output and deploy artifacts are not source — never lint them
+    ignores: [
+        ".next/**",
+        "out/**",
+        "dist/**",
+        ".vercel/**",
+        ".wrangler/**",
+        "node_modules/**",
+        "public/sw.js",
+    ],
     extends: [...next],
 }]);
