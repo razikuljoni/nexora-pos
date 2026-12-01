@@ -5,13 +5,11 @@ export const viewport: Viewport = {
   themeColor: '#090d16',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export const metadata: Metadata = {
   title: 'NEXORA POS — Production Offline-First POS PWA',
-  description: 'Offline-first, multi-tenant, multi-location production POS PWA with explainable inventory and cash ledgers, sub-second checkout, and local sync resilience.',
+  description: 'Offline-first POS PWA with explainable inventory and cash ledgers, sub-second checkout, and local resilience.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
