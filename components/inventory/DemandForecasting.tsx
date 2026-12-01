@@ -75,7 +75,7 @@ interface ForecastItem {
   minStock: number;
   totalSoldInWindow: number;
   dailyVelocity: number;
-  isBaselineEstimate: boolean;
+  hasSalesData: boolean;
   daysRemaining: number;
   depletionDate: Date;
   formattedDepletionDate: string;
@@ -206,25 +206,19 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
       const minStock = product.minStockLevel || 5;
       const totalSold = salesMap.get(product.id) || 0;
 
-      let dailyVelocity = 0;
-      let isBaselineEstimate = false;
+      // Forecasting comes from real sales only — a never-sold product has no
+      // run rate, and the UI says so instead of inventing one.
+      const hasSalesData = totalSold > 0;
+      const dailyVelocity = hasSalesData
+        ? Math.round((totalSold / daysThreshold) * 100) / 100
+        : 0;
 
-      if (totalSold > 0) {
-        dailyVelocity = Math.round((totalSold / daysThreshold) * 100) / 100;
-      } else {
-        // Realistic fallback turnover baseline for newly stocked products (e.g. 3-6% of stock per week)
-        isBaselineEstimate = true;
-        const baselineBurn = product.type === 'RECIPE' ? 2.5 : Math.max(0.25, Math.round((stock * 0.04) * 100) / 100);
-        dailyVelocity = baselineBurn;
-      }
-
-      // Avoid zero division
-      const effectiveVelocity = Math.max(0.1, dailyVelocity);
+      const effectiveVelocity = hasSalesData ? Math.max(0.1, dailyVelocity) : 0;
 
       let daysRemaining = 999;
       if (stock <= 0) {
         daysRemaining = 0;
-      } else {
+      } else if (effectiveVelocity > 0) {
         daysRemaining = Math.floor(stock / effectiveVelocity);
       }
 
@@ -277,7 +271,7 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
         minStock,
         totalSoldInWindow: totalSold,
         dailyVelocity,
-        isBaselineEstimate,
+        hasSalesData,
         daysRemaining,
         depletionDate,
         formattedDepletionDate,
@@ -985,21 +979,26 @@ export const DemandForecasting: React.FC<DemandForecastingProps> = ({
                       {/* Daily Run Rate */}
                       <td className="py-3 px-3 text-center">
                         <div className="flex flex-col items-center">
-                          <div className="flex items-center gap-1">
-                            <span className="font-mono font-bold text-sky-400">{item.dailyVelocity}</span>
-                            <span className="text-[10px] text-slate-400">/day</span>
-                          </div>
-                          {item.isBaselineEstimate ? (
-                            <span
-                              className="text-[9px] text-slate-400 underline decoration-dotted cursor-help"
-                              title="Catalog turnover baseline estimation until more POS sales are recorded"
-                            >
-                              (baseline)
-                            </span>
+                          {item.hasSalesData ? (
+                            <>
+                              <div className="flex items-center gap-1">
+                                <span className="font-mono font-bold text-sky-400">{item.dailyVelocity}</span>
+                                <span className="text-[10px] text-slate-400">/day</span>
+                              </div>
+                              <span className="text-[9px] text-emerald-400 font-medium">
+                                ({item.totalSoldInWindow} in {timeHorizon})
+                              </span>
+                            </>
                           ) : (
-                            <span className="text-[9px] text-emerald-400 font-medium">
-                              ({item.totalSoldInWindow} in {timeHorizon})
-                            </span>
+                            <>
+                              <span className="font-mono font-bold text-slate-500">—</span>
+                              <span
+                                className="text-[9px] text-slate-400"
+                                title="No sales recorded for this product in the selected window"
+                              >
+                                Not enough sales data
+                              </span>
+                            </>
                           )}
                         </div>
                       </td>

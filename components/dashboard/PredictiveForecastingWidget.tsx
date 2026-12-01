@@ -210,12 +210,8 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
         previous7dQty: 0,
       };
 
-      // Base Daily Run-Rate (units / day)
+      // Base Daily Run-Rate (units / day) — strictly from real sales history
       let baseVelocity = salesStats.totalHorizonQty / Math.max(1, horizonDays);
-
-      if (baseVelocity === 0 && stock <= minStock) {
-        baseVelocity = Math.max(0.2, (minStock / 14));
-      }
 
       // Calculate Momentum Factor (Recent 7d velocity vs Prior 7d velocity)
       const recentVelocity = salesStats.recent7dQty / 7;

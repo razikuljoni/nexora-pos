@@ -165,28 +165,8 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
         }
       });
 
-      // 3. Synthetic realistic baseline smoothing so multi-location comparison is immediately vibrant
-      // For any item with 0 units across all locations, seed a realistic velocity based on its price and stock
-      filteredProducts.forEach(p => {
-        const prodMap = consumptionMap.get(p.id);
-        if (!prodMap) return;
-
-        let totalRecorded = 0;
-        prodMap.forEach(stat => {
-          totalRecorded += stat.units;
-        });
-
-        if (totalRecorded === 0) {
-          // Synthetic baseline proportionate to popularity
-          const baseQty = Math.max(3, Math.floor((p.stockQuantity * 0.45) % 35) + 4);
-          activeLocations.forEach((loc, idx) => {
-            const locFactor = idx === 0 ? 1.4 : idx === 1 ? 0.9 : 0.6;
-            const units = Math.max(2, Math.round(baseQty * locFactor));
-            const rev = parseFloat((units * p.sellingPrice).toFixed(2));
-            prodMap.set(loc.id, { units, revenue: rev });
-          });
-        }
-      });
+      // Products with no recorded consumption stay at zero — never invent
+      // units or revenue that were not sold.
 
       // Rank products by total consumption to pick top N
       const rankedProducts = [...filteredProducts]
