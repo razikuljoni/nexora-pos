@@ -61,16 +61,12 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
   };
 
   const handleManualSync = async () => {
-    setSyncFeedback('Synchronizing local transactions...');
-    const res = await syncEngine.syncOutbox();
+    setSyncFeedback('Refreshing local records...');
+    await syncEngine.syncOutbox();
     const cmds = await syncEngine.getPendingCommands();
     setPendingCommands(cmds);
-    setSyncFeedback(
-      res.processed > 0
-        ? `Successfully synced ${res.processed} pending operation(s) with authority.`
-        : 'All local changes are fully synchronized.'
-    );
-    setTimeout(() => setSyncFeedback(null), 3000);
+    setSyncFeedback('Data is stored on this device only — no cloud sync is configured.');
+    setTimeout(() => setSyncFeedback(null), 4000);
   };
 
   return (
@@ -141,23 +137,23 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
             <div className="bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-xl">
               <div className="flex items-center gap-2 text-xs font-medium text-slate-400 mb-1">
                 <Layers className="w-3.5 h-3.5 text-amber-400" />
-                Pending Outbox
+                Local Outbox
               </div>
               <div className={`font-semibold text-base ${status.pendingCount > 0 ? 'text-amber-400' : 'text-slate-300'}`}>
-                {status.pendingCount} Operations
+                {status.pendingCount} Records
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Awaiting Server Ack</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">Held on this device</div>
             </div>
 
             <div className="bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-xl">
               <div className="flex items-center gap-2 text-xs font-medium text-slate-400 mb-1">
                 <Clock className="w-3.5 h-3.5 text-emerald-400" />
-                Last Synced
+                Cloud Sync
               </div>
               <div className="font-semibold text-xs text-slate-200 mt-1 truncate">
-                {status.lastSyncTime ? new Date(status.lastSyncTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : 'Never'}
+                Not configured
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Automatic loop</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">Stored on this device only</div>
             </div>
           </div>
 
@@ -243,7 +239,7 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
                 className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-xs font-medium flex items-center gap-1.5 transition"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${status.isSyncing ? 'animate-spin' : ''}`} />
-                Force Sync Outbox
+                Refresh Local Records
               </button>
             </div>
 
@@ -255,7 +251,7 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
 
             {pendingCommands.length === 0 ? (
               <div className="p-4 rounded-xl bg-slate-800/30 border border-slate-800 text-center text-xs text-slate-400">
-                All local commands have been acknowledged by the server. Outbox is clean.
+                No records waiting. Everything is stored on this device.
               </div>
             ) : (
               <div className="space-y-1.5 max-h-40 overflow-y-auto font-mono text-[11px]">

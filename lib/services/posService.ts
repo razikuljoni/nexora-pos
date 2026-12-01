@@ -105,7 +105,8 @@ export async function completeSale(input: CompleteSaleInput): Promise<Sale> {
     tableNumber: input.tableNumber,
     notes: input.notes,
     isOfflineCreated: input.isOffline,
-    syncedAt: input.isOffline ? null : now,
+    // No sync target exists in this build, so a sale is never "synced"
+    syncedAt: null,
     createdAt: now,
   };
 

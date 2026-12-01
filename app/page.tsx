@@ -24,7 +24,7 @@ import {
 import { db } from '@/lib/db';
 import { seedDatabase, INITIAL_LOCATIONS, INITIAL_REGISTERS, INITIAL_USERS } from '@/lib/mockData';
 import { sound } from '@/lib/audio';
-import { syncEngine, syncOutbox } from '@/lib/services/syncService';
+import { syncOutbox } from '@/lib/services/syncService';
 import { loadAppState, saveAppState } from '@/lib/services/persistenceService';
 import { verifyPin, hashPin } from '@/lib/services/pinAuth';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
@@ -272,19 +272,18 @@ export default function NexoraPOSApp() {
 
   // Sync Action
   const handleTriggerSync = useCallback(async () => {
-    if (isActuallyOffline) return;
+    // No cloud sync target exists — this only re-reads local IndexedDB state.
     setIsSyncing(true);
     try {
       await syncOutbox();
       await refreshData();
-      sound.playSuccess();
     } catch (err) {
-      console.error('[Sync] Sync failed:', err);
+      console.error('[Local] Refresh failed:', err);
       sound.playError();
     } finally {
       setIsSyncing(false);
     }
-  }, [isActuallyOffline, refreshData]);
+  }, [refreshData]);
 
   // Initial Load
   useEffect(() => {
@@ -407,8 +406,7 @@ export default function NexoraPOSApp() {
           document.getElementById('settings-thermal-print-queue')?.scrollIntoView({ behavior: 'smooth' });
         }, 120);
       } else if (actionId === 'SYNC_OUTBOX') {
-        showToast('Synchronizing offline outbox with cloud server...');
-        await handleTriggerSync();
+        showToast('Data is stored on this device only — no cloud sync is configured.');
       } else if (actionId === 'OPEN_OFFLINE_DIAGNOSTICS') {
         setIsConfidenceModalOpen(true);
       } else if (actionId === 'TOGGLE_OFFLINE') {
@@ -457,7 +455,6 @@ export default function NexoraPOSApp() {
       isSimulatedOffline,
       audioMuted,
       businessMode,
-      handleTriggerSync,
       showToast,
       refreshData,
       toggleSound,

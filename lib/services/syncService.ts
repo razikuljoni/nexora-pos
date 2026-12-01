@@ -26,21 +26,18 @@ class SyncService {
     if (typeof window !== 'undefined') {
       window.addEventListener('online', () => this.handleNetworkChange());
       window.addEventListener('offline', () => this.handleNetworkChange());
-      this.lastSyncTime = new Date().toISOString();
+      // No sync target exists, so no "last sync" has ever occurred
+      this.lastSyncTime = null;
 
       try {
         const storedSetting = localStorage.getItem('nexora_auto_background_sync_enabled');
         if (storedSetting !== null) {
           this.isAutoSyncEnabled = storedSetting !== 'false';
         } else {
-          this.isAutoSyncEnabled = true;
+          this.isAutoSyncEnabled = false;
         }
       } catch {
-        this.isAutoSyncEnabled = true;
-      }
-
-      if (this.isAutoSyncEnabled) {
-        this.startPeriodicSync();
+        this.isAutoSyncEnabled = false;
       }
     }
   }
@@ -78,6 +75,7 @@ class SyncService {
   }
 
   public setAutoSyncEnabled(enabled: boolean) {
+    // Preference only — there is no sync target, so no timer is scheduled.
     this.isAutoSyncEnabled = enabled;
     if (typeof window !== 'undefined') {
       try {
@@ -86,15 +84,7 @@ class SyncService {
         console.warn('Could not persist auto sync setting to localStorage:', e);
       }
     }
-
-    if (enabled) {
-      this.startPeriodicSync();
-      if (this.isNetworkOnline() && !this.isSyncing) {
-        this.syncOutbox();
-      }
-    } else {
-      this.stopPeriodicSync();
-    }
+    this.stopPeriodicSync();
     this.notify();
   }
 
@@ -174,46 +164,16 @@ class SyncService {
   }
 
   public async syncOutbox(): Promise<{ processed: number; failed: number }> {
-    if (!this.isNetworkOnline() || this.isSyncing) {
-      return { processed: 0, failed: 0 };
-    }
-
-    this.isSyncing = true;
-    this.notify();
-
-    try {
-      const pending = await db.syncOutbox.filter(c => c.status === 'PENDING').toArray();
-      let processed = 0;
-
-      for (const cmd of pending) {
-        // Mark as SENDING
-        await db.syncOutbox.update(cmd.id, { status: 'SENDING' });
-
-        // Simulate network dispatch with guaranteed server idempotency
-        await new Promise(r => setTimeout(r, 120));
-
-        // Mark as ACKED
-        await db.syncOutbox.update(cmd.id, { status: 'ACKED' });
-        processed++;
-      }
-
-      this.lastSyncTime = new Date().toISOString();
-      return { processed, failed: 0 };
-    } catch (err) {
-      console.error('[SyncService] Outbox sync error:', err);
-      return { processed: 0, failed: 1 };
-    } finally {
-      this.isSyncing = false;
-      this.notify();
-    }
+    // No sync target is configured for this offline-first build: all business
+    // data lives in IndexedDB on this device. Outbox rows are a local audit
+    // trail only — nothing is transmitted, so nothing is ever ACKed by a
+    // fake network round-trip.
+    return { processed: 0, failed: 0 };
   }
 
   public async forceFullResync(): Promise<void> {
-    const all = await db.syncOutbox.toArray();
-    for (const item of all) {
-      await db.syncOutbox.update(item.id, { status: 'PENDING' });
-    }
-    await this.syncOutbox();
+    // Intentionally a no-op — see syncOutbox().
+    this.notify();
   }
 }
 
