@@ -37,6 +37,7 @@ import { LocationHeatmap } from './LocationHeatmap';
 import { DemandForecasting } from './DemandForecasting';
 import { ProductImageModal } from './ProductImageModal';
 import { matchCuratedPreset, generateVectorPlaceholder } from '@/lib/catalogImages';
+import { needsReorder, isOutOfStock, reorderPointOf } from '@/lib/utils';
 
 interface InventoryViewProps {
   products: Product[];
@@ -72,7 +73,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const [showLocationHeatmap, setShowLocationHeatmap] = useState(true);
   const [showDemandForecasting, setShowDemandForecasting] = useState(true);
 
-  // Automated Low Stock Statistics Calculation
+  // Automated Low Stock Statistics — same reorder rule as the Manager KPI
   const lowStockStats = useMemo(() => {
     let outOfStock = 0;
     let lowStock = 0;
@@ -80,12 +81,13 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     let totalDeficit = 0;
 
     products.forEach(p => {
-      if (p.stockQuantity <= 0) {
+      const rop = reorderPointOf(p);
+      if (isOutOfStock(p)) {
         outOfStock++;
-        totalDeficit += Math.max(1, p.minStockLevel);
-      } else if (p.stockQuantity <= p.minStockLevel) {
+        totalDeficit += Math.max(1, rop);
+      } else if (needsReorder(p)) {
         lowStock++;
-        totalDeficit += p.minStockLevel - p.stockQuantity;
+        totalDeficit += rop - (p.stockQuantity ?? 0);
       } else {
         healthy++;
       }
@@ -158,11 +160,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
   const filteredProducts = useMemo(() => {
     return products.filter(p => {
-      if (stockFilter === 'BELOW_THRESHOLD' && p.stockQuantity > p.minStockLevel) return false;
-      if (stockFilter === 'OUT_OF_STOCK' && p.stockQuantity > 0) return false;
-      if (stockFilter === 'LOW_STOCK' && (p.stockQuantity <= 0 || p.stockQuantity > p.minStockLevel)) return false;
-      if (stockFilter === 'HEALTHY' && p.stockQuantity <= p.minStockLevel) return false;
-      if (onlyLowStock && p.stockQuantity > p.minStockLevel) return false;
+      if (stockFilter === 'BELOW_THRESHOLD' && !needsReorder(p)) return false;
+      if (stockFilter === 'OUT_OF_STOCK' && !isOutOfStock(p)) return false;
+      if (stockFilter === 'LOW_STOCK' && (isOutOfStock(p) || !needsReorder(p))) return false;
+      if (stockFilter === 'HEALTHY' && needsReorder(p)) return false;
+      if (onlyLowStock && !needsReorder(p)) return false;
       if (selectedCategory !== 'ALL' && p.categoryId !== selectedCategory) return false;
       if (!search.trim()) return true;
       const q = search.toLowerCase();

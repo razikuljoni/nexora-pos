@@ -33,6 +33,7 @@ import type {
   CashMovement,
 } from '@/lib/types';
 import { sound } from '@/lib/audio';
+import { needsReorder } from '@/lib/utils';
 
 import { SalesChartWidget } from './SalesChartWidget';
 import { SalesHeatmapWidget } from './SalesHeatmapWidget';
@@ -273,9 +274,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
       if (s.status !== 'REFUNDED') validSales += 1;
     });
 
-    const lowStockCount = products.filter(
-      p => (p.stockQuantity ?? 0) <= (p.minStockLevel || 5)
-    ).length;
+    const lowStockCount = products.filter(needsReorder).length;
 
     const net = Number((gross - refunds).toFixed(2));
 
