@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: '/',
     name: 'NEXORA POS — Production Offline POS',
     short_name: 'NEXORA',
-    description: 'Offline-first, multi-tenant, multi-location production POS PWA with explainable inventory and cash ledgers.',
+    description: 'Offline-first POS PWA with explainable inventory and cash ledgers.',
     start_url: '/',
     scope: '/',
     display: 'standalone',
