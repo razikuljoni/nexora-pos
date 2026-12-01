@@ -735,6 +735,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                           <img
                             src={prod.image}
                             alt={prod.name}
+                            width={400}
+                            height={400}
+                            loading="lazy"
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover"
                           />
@@ -933,6 +936,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                               <img
                                 src={prod.image}
                                 alt={prod.name}
+                                width={400}
+                                height={400}
+                                loading="lazy"
                                 referrerPolicy="no-referrer"
                                 className="w-full h-full object-cover transition duration-200 group-hover:scale-110"
                               />

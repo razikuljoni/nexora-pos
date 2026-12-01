@@ -506,7 +506,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
                 }`}
               >
                 {/* Widget Card Header & Drag Handle Toolbar */}
-                <div className="px-5 py-3.5 border-b border-slate-800/80 flex items-center justify-between gap-3 bg-slate-950/40 rounded-t-2xl">
+                <div className="px-5 py-3.5 border-b border-slate-800/80 flex items-center justify-between gap-3 bg-slate-950/40 rounded-t-2xl overflow-hidden">
                   {/* Title and Grab Handle */}
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
@@ -521,7 +521,7 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
                     </div>
 
                     <div className="min-w-0">
-                      <h2 className="text-xs font-bold text-white truncate flex items-center gap-1.5">
+                      <h2 className="text-xs font-bold text-white truncate">
                         <span>{widget.title}</span>
                       </h2>
                       <p className="text-[10px] text-slate-400 truncate hidden sm:block">
