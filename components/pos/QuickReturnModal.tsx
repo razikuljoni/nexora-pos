@@ -138,9 +138,12 @@ export const QuickReturnModal: React.FC<QuickReturnModalProps> = ({
   // Calculate live refund amount
   const calculatedRefundTotal = useMemo(() => {
     if (!selectedSale) return 0;
+    const itemSum = selectedSale.items.reduce((s, x) => s + x.total, 0);
+    const paidRatio = itemSum > 0 ? selectedSale.total / itemSum : 1;
     const total = selectedSale.items.reduce((acc, it) => {
       const q = returnQuantities[it.cartItemId] || 0;
-      return acc + it.unitPrice * q;
+      if (q <= 0 || it.quantity <= 0) return acc;
+      return acc + (it.total / it.quantity) * paidRatio * q;
     }, 0);
     return Number(total.toFixed(2));
   }, [selectedSale, returnQuantities]);

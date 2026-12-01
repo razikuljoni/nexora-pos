@@ -110,13 +110,17 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
     }
   };
 
-  const calculatedRefundTotal = selectedSale
-    ? selectedSale.items.reduce((acc, it) => {
-        const q = refundItemQuantities[it.cartItemId] || 0;
-        const paidPerUnit = it.quantity > 0 ? it.total / it.quantity : 0;
-        return acc + paidPerUnit * q;
-      }, 0)
-    : 0;
+  const calculatedRefundTotal = (() => {
+    if (!selectedSale) return 0;
+    const itemSum = selectedSale.items.reduce((s, x) => s + x.total, 0);
+    const paidRatio = itemSum > 0 ? selectedSale.total / itemSum : 1;
+    const raw = selectedSale.items.reduce((acc, it) => {
+      const q = refundItemQuantities[it.cartItemId] || 0;
+      if (q <= 0 || it.quantity <= 0) return acc;
+      return acc + (it.total / it.quantity) * paidRatio * q;
+    }, 0);
+    return Number(raw.toFixed(2));
+  })();
 
   return (
     <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6 bg-slate-950 text-slate-100">
@@ -233,7 +237,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                       <Printer className="w-3.5 h-3.5" />
                       Receipt
                     </button>
-                    {sale.status === 'COMPLETED' && (
+                    {(sale.status === 'COMPLETED' || sale.status === 'PARTIALLY_REFUNDED') && (
                       <button
                         onClick={() => handleOpenRefundModal(sale)}
                         className="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1"
@@ -323,7 +327,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
                         <Printer className="w-3.5 h-3.5" />
                         Receipt
                       </button>
-                      {sale.status === 'COMPLETED' && (
+                      {(sale.status === 'COMPLETED' || sale.status === 'PARTIALLY_REFUNDED') && (
                         <button
                           onClick={() => handleOpenRefundModal(sale)}
                           className="min-h-6 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition inline-flex items-center gap-1"

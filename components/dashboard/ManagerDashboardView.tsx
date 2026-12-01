@@ -264,20 +264,25 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
   // Top KPI Totals
   const executiveKPIs = useMemo(() => {
     let gross = 0;
+    let refunds = 0;
     let validSales = 0;
     sales.forEach(s => {
-      if (s.status !== 'REFUNDED') {
-        gross += s.total;
-        validSales += 1;
-      }
+      if (s.status === 'VOIDED') return;
+      gross += s.total;
+      refunds += s.refundedTotal ?? 0;
+      if (s.status !== 'REFUNDED') validSales += 1;
     });
 
     const lowStockCount = products.filter(
       p => (p.stockQuantity ?? 0) <= (p.minStockLevel || 5)
     ).length;
 
+    const net = Number((gross - refunds).toFixed(2));
+
     return {
-      grossSales: gross,
+      grossSales: Number(gross.toFixed(2)),
+      refundTotal: Number(refunds.toFixed(2)),
+      netSales: net,
       transactionCount: validSales,
       avgTicket: validSales > 0 ? gross / validSales : 0,
       lowStockCount,
@@ -432,14 +437,24 @@ export const ManagerDashboardView: React.FC<ManagerDashboardViewProps> = ({
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
             <div className="text-[11px] text-slate-400 font-medium flex items-center justify-between">
-              <span>Gross Sales Volume</span>
+              <span>Net Sales Volume</span>
               <TrendingUp className="w-3.5 h-3.5 text-sky-400" />
             </div>
             <div className="text-xl font-black font-mono text-white mt-1">
               {currentLocation.currencySymbol}
-              {executiveKPIs.grossSales.toFixed(2)}
+              {executiveKPIs.netSales.toFixed(2)}
             </div>
-            <div className="text-[10px] text-slate-400 mt-0.5">All registered orders</div>
+            <div className="text-[10px] text-slate-400 mt-0.5">
+              Gross {currentLocation.currencySymbol}
+              {executiveKPIs.grossSales.toFixed(2)}
+              {executiveKPIs.refundTotal > 0 && (
+                <span className="text-rose-400">
+                  {' '}
+                  · Refunds −{currentLocation.currencySymbol}
+                  {executiveKPIs.refundTotal.toFixed(2)}
+                </span>
+              )}
+            </div>
           </div>
 
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
