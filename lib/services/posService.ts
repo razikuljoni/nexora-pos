@@ -302,13 +302,28 @@ export async function deleteHeldOrder(id: string) {
 
 export async function processRefund(
   sale: Sale,
-  refundAmount: number,
+  refundedItems: Record<string, number>,
   reason: string,
   cashierId: string,
   cashierName: string,
-  restockItems: boolean = true
+  restockInventory: boolean = true
 ) {
   const now = new Date().toISOString();
+
+  // Calculate exact refund amount for the selected items based on their actual paid tax-inclusive price
+  let refundAmount = 0;
+  for (const item of sale.items) {
+    const qtyToRefund = refundedItems[item.cartItemId] || 0;
+    if (qtyToRefund > 0 && item.quantity > 0) {
+      const paidPerUnit = item.total / item.quantity;
+      refundAmount += Number((paidPerUnit * qtyToRefund).toFixed(2));
+    }
+  }
+  refundAmount = Number(refundAmount.toFixed(2));
+
+  if (refundAmount <= 0) {
+    throw new Error('No valid items selected for refund.');
+  }
 
   await db.transaction('rw', [
     db.sales,
@@ -323,26 +338,29 @@ export async function processRefund(
       status: refundAmount >= sale.total ? 'REFUNDED' : 'PARTIALLY_REFUNDED',
     });
 
-    if (restockItems) {
+    if (restockInventory) {
       for (const item of sale.items) {
-        const prod = await db.products.get(item.productId);
-        if (prod) {
-          await db.products.update(prod.id, { stockQuantity: (prod.stockQuantity || 0) + item.quantity });
-          await db.inventoryMovements.add({
-            id: `mov_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-            organizationId: sale.organizationId,
-            locationId: sale.locationId,
-            productId: item.productId,
-            productName: item.name,
-            movementType: 'SALE_RETURN',
-            quantity: item.quantity,
-            unitCost: item.purchaseCost,
-            referenceType: 'SALE',
-            referenceId: sale.orderNumber,
-            reasonCode: `Customer return: ${reason}`,
-            createdBy: cashierName,
-            createdAt: now,
-          });
+        const qtyToRefund = refundedItems[item.cartItemId] || 0;
+        if (qtyToRefund > 0) {
+          const prod = await db.products.get(item.productId);
+          if (prod) {
+            await db.products.update(prod.id, { stockQuantity: (prod.stockQuantity || 0) + qtyToRefund });
+            await db.inventoryMovements.add({
+              id: `mov_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+              organizationId: sale.organizationId,
+              locationId: sale.locationId,
+              productId: item.productId,
+              productName: item.name,
+              movementType: 'SALE_RETURN',
+              quantity: qtyToRefund,
+              unitCost: item.purchaseCost,
+              referenceType: 'SALE',
+              referenceId: sale.orderNumber,
+              reasonCode: `Customer return: ${reason}`,
+              createdBy: cashierName,
+              createdAt: now,
+            });
+          }
         }
       }
     }
@@ -388,7 +406,7 @@ export async function processRefund(
       idempotencyKey: `idemp_ref_${sale.id}_${Date.now()}`,
       commandType: 'REFUND_CREATED',
       aggregateId: sale.id,
-      payload: { saleId: sale.id, refundAmount, reason },
+      payload: { saleId: sale.id, refundAmount, refundedItems, reason },
       createdAt: now,
       retryCount: 0,
       status: 'ACKED',
