@@ -388,7 +388,7 @@ export default function NexoraPOSApp() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans select-none">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
       {/* Top Application Navigation Bar */}
       <header className="h-14 bg-slate-900 border-b border-slate-800 px-2.5 sm:px-4 flex items-center justify-between gap-2 sm:gap-3 shrink-0">
         {/* Brand & Mode */}
