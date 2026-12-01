@@ -8,8 +8,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://nexora-pos-tau.vercel.app'),
   title: 'NEXORA POS — Production Offline-First POS PWA',
   description: 'Offline-first POS PWA with explainable inventory and cash ledgers, sub-second checkout, and local resilience.',
+  alternates: {
+    canonical: '/',
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -21,13 +25,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'NEXORA POS — Production Offline-First POS PWA',
-    description: 'Offline-first, multi-tenant, multi-location production POS PWA with explainable inventory and cash ledgers.',
+    description: 'Offline-first POS PWA with explainable inventory and cash ledgers.',
+    url: 'https://nexora-pos-tau.vercel.app',
+    siteName: 'NEXORA POS',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'NEXORA POS — Production Offline-First POS PWA',
-    description: 'Offline-first, multi-tenant, multi-location production POS PWA with explainable inventory and cash ledgers.',
+    description: 'Offline-first POS PWA with explainable inventory and cash ledgers.',
   },
 };
 

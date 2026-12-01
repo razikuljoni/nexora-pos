@@ -119,7 +119,7 @@ export const CURATED_IMAGE_PRESETS: ImagePreset[] = [
     id: 'preset_granola',
     name: 'Gourmet Roasted Granola Jar',
     category: 'Gourmet Snacks',
-    url: 'https://images.unsplash.com/photo-1517093709121-6a166a5c267a?w=600&auto=format&fit=crop&q=80',
+    url: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=600&auto=format&fit=crop&q=80',
     aspectRatio: '1:1',
   },
 ];
