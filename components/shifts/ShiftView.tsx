@@ -183,7 +183,7 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
               <button
                 onClick={() => {
                   sound.playClick();
-                  setCountedCashInput(activeShift.expectedCash.toFixed(2));
+                  setCountedCashInput('');
                   setIsCloseShiftModal(true);
                 }}
                 className="px-4 sm:px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-rose-950"
@@ -823,7 +823,9 @@ export const ShiftView: React.FC<ShiftViewProps> = ({
                   </div>
                 )}
                 <div className="text-center pt-2 text-[9px] text-slate-500">
-                  Audit Verified • End of Shift Ledger
+                  {selectedZReportShift.variance !== null
+                    ? 'Reconciled — Variance Computed • End of Shift Ledger'
+                    : 'Not Yet Counted — Reconciliation Pending'}
                 </div>
               </div>
             </div>
@@ -861,10 +863,10 @@ DRAWER RECONCILIATION:
   Cash In/Out:      ${currentLocation.currencySymbol}${(selectedZReportShift.cashIn - selectedZReportShift.cashOut).toFixed(2)}
   Safe Drops:       ${currentLocation.currencySymbol}${selectedZReportShift.safeDrops.toFixed(2)}
   Expected Cash:    ${currentLocation.currencySymbol}${selectedZReportShift.expectedCash.toFixed(2)}
-  Counted Cash:     ${currentLocation.currencySymbol}${(selectedZReportShift.countedCash || 0).toFixed(2)}
-  Variance:         ${currentLocation.currencySymbol}${(selectedZReportShift.variance || 0).toFixed(2)}
+  Counted Cash:     ${selectedZReportShift.countedCash !== null ? currentLocation.currencySymbol + selectedZReportShift.countedCash.toFixed(2) : 'NOT COUNTED'}
+  Variance:         ${selectedZReportShift.variance !== null ? currentLocation.currencySymbol + selectedZReportShift.variance.toFixed(2) : 'PENDING'}
 --------------------------------
-Audit Verified • End of Shift Ledger
+${selectedZReportShift.variance !== null ? 'Reconciled — Variance Computed' : 'Not Yet Counted — Reconciliation Pending'}
 ********************************`;
 
                   printService

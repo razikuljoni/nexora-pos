@@ -129,9 +129,9 @@ Auth Code: #892147
             locationName: 'Flagship Downtown',
           },
           payloadRaw: `********************************
-      OFFICIAL Z-REPORT #102    
-         END OF SHIFT LEDGER    
-       NEXORA AUDIT VERIFIED    
+      OFFICIAL Z-REPORT #102
+         END OF SHIFT LEDGER
+       NEXORA SHIFT LEDGER
 ********************************
 Store    : Flagship Downtown
 Register : REG-01
@@ -161,7 +161,6 @@ CASH DRAWER RECONCILIATION:
 --------------------------------
 Transaction Count:            48
 Avg Ticket Value:         $38.44
-Audit Hash: 9f2a7b8e11c4d901
 ********************************`,
         },
         {
