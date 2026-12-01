@@ -151,6 +151,8 @@ export interface Sale {
   total: number;
   payments: PaymentRecord[];
   status: 'COMPLETED' | 'REFUNDED' | 'PARTIALLY_REFUNDED' | 'VOIDED';
+  // Cumulative amount refunded against this sale (0 when nothing refunded)
+  refundedTotal?: number;
   orderType: 'COUNTER' | 'DINE_IN' | 'TAKEAWAY' | 'DELIVERY';
   tableNumber?: string;
   notes?: string;

@@ -72,16 +72,18 @@ export const SalesVolumeChart: React.FC<SalesVolumeChartProps> = ({
       });
     }
 
-    // Populate sales data
+    // Populate sales data — refunds are deducted so revenue is net of returns
     sales.forEach(sale => {
-      // Exclude voided/fully refunded if applicable, or count completed sales
-      if (sale.status === 'REFUNDED') return;
+      if (sale.status === 'VOIDED') return;
       try {
         const saleDateStr = new Date(sale.createdAt).toISOString().split('T')[0];
         const dayEntry = daysMap.get(saleDateStr);
         if (dayEntry) {
-          dayEntry.totalSales += sale.total;
-          dayEntry.ordersCount += 1;
+          const net = Number((sale.total - (sale.refundedTotal ?? 0)).toFixed(2));
+          if (net > 0) {
+            dayEntry.totalSales += net;
+            dayEntry.ordersCount += 1;
+          }
         }
       } catch {
         // Ignore invalid dates

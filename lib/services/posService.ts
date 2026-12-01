@@ -314,13 +314,18 @@ export async function processRefund(
 ) {
   const now = new Date().toISOString();
 
-  // Calculate exact refund amount for the selected items based on their actual paid tax-inclusive price
+  // Refund the tax-inclusive amount the customer actually paid for these
+  // lines — item.total excludes the cart-level discount, so scale each line
+  // by the ratio of what was charged to what the lines summed to.
+  const itemTotalSum = sale.items.reduce((acc, it) => acc + it.total, 0);
+  const paidRatio = itemTotalSum > 0 ? sale.total / itemTotalSum : 1;
+
   let refundAmount = 0;
   for (const item of sale.items) {
     const qtyToRefund = refundedItems[item.cartItemId] || 0;
     if (qtyToRefund > 0 && item.quantity > 0) {
-      const paidPerUnit = item.total / item.quantity;
-      refundAmount += Number((paidPerUnit * qtyToRefund).toFixed(2));
+      const paidPerUnit = (item.total / item.quantity) * paidRatio;
+      refundAmount += paidPerUnit * qtyToRefund;
     }
   }
   refundAmount = Number(refundAmount.toFixed(2));
@@ -338,8 +343,16 @@ export async function processRefund(
     db.auditEvents,
     db.syncOutbox,
   ], async () => {
+    // Accumulate refunds so a sale can be refunded across several visits
+    const current = await db.sales.get(sale.id);
+    const previouslyRefunded = current?.refundedTotal ?? 0;
+    const cumulativeRefunded = Number((previouslyRefunded + refundAmount).toFixed(2));
+    const saleTotal = current?.total ?? sale.total;
+    const isFullyRefunded = cumulativeRefunded >= saleTotal - 0.005;
+
     await db.sales.update(sale.id, {
-      status: refundAmount >= sale.total ? 'REFUNDED' : 'PARTIALLY_REFUNDED',
+      status: isFullyRefunded ? 'REFUNDED' : 'PARTIALLY_REFUNDED',
+      refundedTotal: cumulativeRefunded,
     });
 
     if (restockInventory) {
