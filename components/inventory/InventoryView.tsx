@@ -25,6 +25,8 @@ import {
   Wand2,
   Camera,
   Loader2,
+  Pencil,
+  Trash2,
 } from 'lucide-react';
 import type { Product, Category, InventoryMovement, Location, Sale, User as StaffUser } from '@/lib/types';
 import { db } from '@/lib/db';
@@ -104,6 +106,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const [adjustQuantity, setAdjustQuantity] = useState<number>(0);
   const [adjustReason, setAdjustReason] = useState<string>('Cycle count recount');
   const [isNewProductModal, setIsNewProductModal] = useState(false);
+  // Non-null when the Add modal is being used to edit an existing product
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
   // Image Management & Visual Clarity State
   const [selectedImageProduct, setSelectedImageProduct] = useState<Product | null>(null);
@@ -249,14 +253,75 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   };
 
   // Handle creating new product
-  const handleCreateProduct = async (e: React.FormEvent) => {
+  const resetProductForm = () => {
+    setNewName('');
+    setNewSku('');
+    setNewBarcode('');
+    setNewImage('');
+    setNewCost('1.50');
+    setNewPrice('4.50');
+    setNewInitialStock('20');
+    setNewMinStock('5');
+    setNewUnit('piece');
+    setEditingProduct(null);
+  };
+
+  const openCreateProduct = () => {
+    resetProductForm();
+    setNewCategory(categories[0]?.id || 'cat_coffee');
+    setIsNewProductModal(true);
+  };
+
+  const openEditProduct = (prod: Product) => {
+    sound.playClick();
+    setEditingProduct(prod);
+    setNewName(prod.name);
+    setNewSku(prod.sku);
+    setNewBarcode(prod.barcode || '');
+    setNewCategory(prod.categoryId);
+    setNewCost(prod.purchaseCost.toFixed(2));
+    setNewPrice(prod.sellingPrice.toFixed(2));
+    setNewInitialStock(String(prod.stockQuantity ?? 0));
+    setNewMinStock(String(prod.minStockLevel ?? 5));
+    setNewUnit(prod.unit || 'piece');
+    setNewImage(prod.image || '');
+    setIsNewProductModal(true);
+  };
+
+  const closeProductModal = () => {
+    setIsNewProductModal(false);
+    resetProductForm();
+  };
+
+  const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newName.trim() || !newSku.trim()) return;
 
     sound.playClick();
+    const cost = parseFloat(newCost) || 0;
+    const sellingPrice = parseFloat(newPrice) || 0;
+    const minStockLevel = parseInt(newMinStock) || 5;
+
+    // Editing an existing product — stock stays under Adjust/Ledger control
+    if (editingProduct) {
+      await db.products.update(editingProduct.id, {
+        name: newName.trim(),
+        sku: newSku.trim().toUpperCase(),
+        barcode: newBarcode.trim() || editingProduct.barcode,
+        categoryId: newCategory,
+        unit: newUnit,
+        purchaseCost: cost,
+        sellingPrice,
+        minStockLevel,
+        image: newImage.trim() || undefined,
+      });
+      closeProductModal();
+      await onRefreshData();
+      return;
+    }
+
     const prodId = `prod_${Date.now()}`;
     const initialQty = parseInt(newInitialStock) || 0;
-    const cost = parseFloat(newCost) || 0;
 
     const newProd: Product = {
       id: prodId,
@@ -266,10 +331,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       categoryId: newCategory,
       unit: newUnit,
       purchaseCost: cost,
-      sellingPrice: parseFloat(newPrice) || 0,
+      sellingPrice,
       taxRate: currentLocation.taxRate,
       stockQuantity: initialQty,
-      minStockLevel: parseInt(newMinStock) || 5,
+      minStockLevel,
       active: true,
       type: 'STANDARD',
       preparationStation: 'NONE',
@@ -297,12 +362,49 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       }
     });
 
-    setIsNewProductModal(false);
-    setNewName('');
-    setNewSku('');
-    setNewBarcode('');
-    setNewImage('');
+    closeProductModal();
     await onRefreshData();
+  };
+
+  // Delete a product, or archive it when it already appears in a sale
+  const handleDeleteProduct = async (prod: Product) => {
+    sound.playClick();
+    try {
+      // Archived products are offered a restore instead of a second delete
+      if (!prod.active) {
+        const restore = confirm(`Restore "${prod.name}" to the checkout catalog?`);
+        if (!restore) return;
+        await db.products.update(prod.id, { active: true });
+        await onRefreshData();
+        return;
+      }
+
+      const saleCount = await db.sales
+        .filter(s => s.items.some(it => it.productId === prod.id))
+        .count();
+
+      if (saleCount > 0) {
+        const archive = confirm(
+          `"${prod.name}" appears in ${saleCount} sale(s) and cannot be deleted without breaking history.\n\n` +
+            'OK = archive it (hidden from checkout, history preserved)\nCancel = keep it active'
+        );
+        if (!archive) return;
+        await db.products.update(prod.id, { active: false });
+        alert(`"${prod.name}" archived. It stays in past sales but is hidden from checkout.`);
+      } else {
+        const confirmed = confirm(
+          `Delete "${prod.name}" permanently?\n\nThis product has never been sold, so no history will be lost.`
+        );
+        if (!confirmed) return;
+        await db.transaction('rw', [db.products, db.inventoryMovements], async () => {
+          await db.inventoryMovements.where('productId').equals(prod.id).delete();
+          await db.products.delete(prod.id);
+        });
+      }
+      await onRefreshData();
+    } catch (err: any) {
+      alert(err.message || 'Could not delete this product.');
+    }
   };
 
   // Movements for ledger inspection
@@ -393,10 +495,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           </button>
 
           <button
-            onClick={() => {
-              sound.playClick();
-              setIsNewProductModal(true);
-            }}
+            onClick={openCreateProduct}
             className="px-5 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-xs font-bold text-white transition flex items-center gap-2 shadow-md shadow-sky-950"
           >
             <Plus className="w-4 h-4" />
@@ -858,6 +957,22 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                       <History className="w-3 h-3" />
                       Ledger
                     </button>
+                    <button
+                      onClick={() => openEditProduct(prod)}
+                      className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-semibold flex items-center gap-1"
+                      title="Edit product details"
+                    >
+                      <Pencil className="w-3 h-3" />
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDeleteProduct(prod)}
+                      className="px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-semibold flex items-center gap-1"
+                      title={prod.active ? 'Delete or archive product' : 'Restore archived product'}
+                    >
+                      <Trash2 className="w-3 h-3" />
+                      {prod.active ? 'Delete' : 'Restore'}
+                    </button>
                   </div>
                 </div>
               );
@@ -1116,6 +1231,22 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                           <History className="w-3 h-3" />
                           Ledger
                         </button>
+                        <button
+                          onClick={() => openEditProduct(prod)}
+                          className="min-h-6 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] font-semibold transition inline-flex items-center gap-1"
+                          title="Edit product details"
+                        >
+                          <Pencil className="w-3 h-3" />
+                          Edit
+                        </button>
+                        <button
+                          onClick={() => handleDeleteProduct(prod)}
+                          className="min-h-6 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition inline-flex items-center gap-1"
+                          title={prod.active ? 'Delete or archive product' : 'Restore archived product'}
+                        >
+                          <Trash2 className="w-3 h-3" />
+                          {prod.active ? 'Delete' : 'Restore'}
+                        </button>
                       </td>
                     </tr>
                   );
@@ -1306,10 +1437,16 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       {/* Add Product Modal */}
       {isNewProductModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-          <form onSubmit={handleCreateProduct} className="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
+          <form onSubmit={handleSaveProduct} className="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
             <div className="p-5 border-b border-slate-800 bg-slate-950/80">
-              <h3 className="text-base font-bold text-white">Add Catalog Product</h3>
-              <p className="text-xs text-slate-400">Configure new inventory item or retail SKU</p>
+              <h3 className="text-base font-bold text-white">
+                {editingProduct ? 'Edit Catalog Product' : 'Add Catalog Product'}
+              </h3>
+              <p className="text-xs text-slate-400">
+                {editingProduct
+                  ? 'Update details for this SKU — stock is changed via Adjust'
+                  : 'Configure new inventory item or retail SKU'}
+              </p>
             </div>
 
             <div className="p-5 space-y-4 text-xs">
@@ -1425,13 +1562,14 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block font-bold text-slate-400 uppercase tracking-wider mb-1">
-                    Initial Stock Count
+                    {editingProduct ? 'Current Stock (use Adjust)' : 'Initial Stock Count'}
                   </label>
                   <input
                     type="number"
                     value={newInitialStock}
                     onChange={e => setNewInitialStock(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono text-white focus:outline-hidden"
+                    disabled={!!editingProduct}
+                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 font-mono text-white focus:outline-hidden disabled:opacity-50 disabled:cursor-not-allowed"
                   />
                 </div>
 
@@ -1505,7 +1643,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             <div className="p-4 border-t border-slate-800 bg-slate-950/80 flex justify-end gap-2">
               <button
                 type="button"
-                onClick={() => setIsNewProductModal(false)}
+                onClick={closeProductModal}
                 className="px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:bg-slate-800 text-xs"
               >
                 Cancel
@@ -1514,7 +1652,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 type="submit"
                 className="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5"
               >
-                <Check className="w-4 h-4" /> Save Catalog Item
+                <Check className="w-4 h-4" />
+                {editingProduct ? 'Save Changes' : 'Save Catalog Item'}
               </button>
             </div>
           </form>
