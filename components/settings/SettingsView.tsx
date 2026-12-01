@@ -241,7 +241,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     <div className="text-[11px] text-slate-400 mt-0.5">{loc.address}</div>
                   </div>
                   <div className="text-right text-[11px] font-mono">
-                    <span className="text-slate-500">Tax: {(loc.taxRate * 100).toFixed(1)}%</span>
+                    <span className="text-slate-400">Tax: {(loc.taxRate * 100).toFixed(1)}%</span>
                   </div>
                 </button>
               );
@@ -349,7 +349,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="flex justify-between items-center">
               <span className="text-slate-400">Storage target:</span>
               <span className="font-mono text-slate-300 flex items-center gap-1">
-                <Database className="w-3.5 h-3.5 text-slate-500" />
+                <Database className="w-3.5 h-3.5 text-slate-400" />
                 This device (IndexedDB)
               </span>
             </div>
@@ -414,7 +414,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 sound.playClick();
                 setIsExportModalOpen(true);
               }}
-              className="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-sky-950"
+              className="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-sky-950"
             >
               <Download className="w-4 h-4" />
               Export Encrypted Database Backup

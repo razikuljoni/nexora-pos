@@ -81,7 +81,7 @@ export const RegisterPulseWidget: React.FC<RegisterPulseWidgetProps> = ({
           <div className="text-lg font-black font-mono text-emerald-400 mt-0.5">
             {currencySymbol}{expectedCash.toFixed(2)}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Current in-till float + cash</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Current in-till float + cash</div>
         </div>
 
         <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
@@ -92,7 +92,7 @@ export const RegisterPulseWidget: React.FC<RegisterPulseWidgetProps> = ({
           <div className="text-lg font-black font-mono text-sky-300 mt-0.5">
             {currencySymbol}{openingFloat.toFixed(2)}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Start of shift base</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Start of shift base</div>
         </div>
 
         <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
@@ -103,7 +103,7 @@ export const RegisterPulseWidget: React.FC<RegisterPulseWidgetProps> = ({
           <div className="text-lg font-black font-mono text-amber-300 mt-0.5">
             {currencySymbol}{cashSales.toFixed(2)}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Settled in hard cash</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Settled in hard cash</div>
         </div>
 
         <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">
@@ -114,7 +114,7 @@ export const RegisterPulseWidget: React.FC<RegisterPulseWidgetProps> = ({
           <div className="text-lg font-black font-mono text-white mt-0.5">
             {isOffline ? 'OFFLINE' : 'LOCAL 0ms'}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">IndexedDB state ledger</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">IndexedDB state ledger</div>
         </div>
       </div>
     </div>

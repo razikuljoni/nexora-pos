@@ -271,7 +271,7 @@ Thank you for your visit!
                 }}
                 className={`px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 ${
                   activeTab === 'thermal'
-                    ? 'bg-sky-600 text-white shadow-xs'
+                    ? 'bg-sky-700 text-white shadow-xs'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -287,7 +287,7 @@ Thank you for your visit!
                 }}
                 className={`px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 ${
                   activeTab === 'verify'
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                    ? 'bg-emerald-700 text-white shadow-xs'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -396,7 +396,7 @@ Thank you for your visit!
                   <div className="font-bold text-xs text-black">{location.name}</div>
                   <div className="text-[10px] text-slate-700 leading-snug">{location.address}</div>
                   <div className="text-[10px] text-slate-700">TEL: {location.phone}</div>
-                  <div className="text-[9px] text-slate-500 font-mono">
+                  <div className="text-[9px] text-slate-400 font-mono">
                     TAX REG: VAT-{location.id.slice(0, 4).toUpperCase()}-9902
                   </div>
                 </div>
@@ -473,7 +473,7 @@ Thank you for your visit!
 
                       {/* Prep notes */}
                       {item.notes && (
-                        <div className="text-[9px] text-slate-500 pl-3 italic">
+                        <div className="text-[9px] text-slate-400 pl-3 italic">
                           &quot;{item.notes}&quot;
                         </div>
                       )}
@@ -579,7 +579,7 @@ Thank you for your visit!
                     * {sale.orderNumber} *
                   </div>
                   <div className="font-semibold text-black">Thank you for choosing Nexora!</div>
-                  <div className="text-[8.5px] text-slate-500">
+                  <div className="text-[8.5px] text-slate-400">
                     Returns accepted within 14 days with verified digital receipt.
                   </div>
                   <div className="text-[8px] text-slate-400 pt-0.5">
@@ -698,7 +698,7 @@ Thank you for your visit!
 
                   <button
                     onClick={handleShare}
-                    className="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-md shadow-sky-950"
+                    className="w-full py-2.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-md shadow-sky-950"
                   >
                     <Share2 className="w-4 h-4" />
                     <span>Share Digital e-Receipt (SMS / WhatsApp / AirDrop)</span>
@@ -739,7 +739,7 @@ Thank you for your visit!
             <button
               id="print-receipt-btn"
               onClick={handlePrint}
-              className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-2 transition shadow-md shadow-sky-950"
+              className="px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-2 transition shadow-md shadow-sky-950"
             >
               <Printer className="w-4 h-4" />
               <span>Print Thermal Receipt</span>
@@ -769,7 +769,7 @@ Thank you for your visit!
                   sound.playClick();
                   onNewSale();
                 }}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-emerald-950"
+                className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-emerald-950"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>New Sale</span>

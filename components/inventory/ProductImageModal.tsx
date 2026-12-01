@@ -246,7 +246,7 @@ export const ProductImageModal: React.FC<ProductImageModalProps> = ({
                   onLoad={() => setPreviewLoading(false)}
                 />
               ) : (
-                <div className="flex flex-col items-center justify-center text-slate-500 p-3 text-center">
+                <div className="flex flex-col items-center justify-center text-slate-400 p-3 text-center">
                   {previewError ? (
                     <>
                       <AlertCircle className="w-8 h-8 text-rose-400 mb-1" />
@@ -291,7 +291,7 @@ export const ProductImageModal: React.FC<ProductImageModalProps> = ({
                 >
                   {category?.name || 'Retail Standard'}
                 </span>
-                <span className="text-xs text-slate-500">•</span>
+                <span className="text-xs text-slate-400">•</span>
                 <span className="text-xs text-slate-400">Price: ${product.sellingPrice.toFixed(2)}</span>
               </div>
 
@@ -597,7 +597,7 @@ export const ProductImageModal: React.FC<ProductImageModalProps> = ({
 
         {/* Modal Footer */}
         <div className="p-4 sm:p-5 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between">
-          <div className="text-[11px] text-slate-500">
+          <div className="text-[11px] text-slate-400">
             {previewUrl ? 'Changes will be saved to IndexedDB catalog' : 'No image assigned'}
           </div>
 
@@ -619,7 +619,7 @@ export const ProductImageModal: React.FC<ProductImageModalProps> = ({
               type="button"
               disabled={isSaving}
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-sky-950 disabled:opacity-50"
+              className="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-sky-950 disabled:opacity-50"
             >
               {isSaving ? (
                 <>

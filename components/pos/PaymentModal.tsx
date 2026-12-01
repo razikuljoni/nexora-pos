@@ -249,7 +249,7 @@ const PaymentModalContent: React.FC<Omit<PaymentModalProps, 'isOpen'>> = ({
                   Tendered Amount ({currencySymbol})
                 </label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-mono text-lg font-bold">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-mono text-lg font-bold">
                     {currencySymbol}
                   </span>
                   <input
@@ -337,7 +337,7 @@ const PaymentModalContent: React.FC<Omit<PaymentModalProps, 'isOpen'>> = ({
             <button
               onClick={handleAddSplitPayment}
               disabled={tenderedNumeric <= 0}
-              className="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-2 transition"
+              className="px-6 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white text-xs font-bold flex items-center gap-2 transition"
             >
               <Plus className="w-4 h-4" />
               Apply {selectedMethod} Tender ({currencySymbol}{Math.min(remainingDue, tenderedNumeric || remainingDue).toFixed(2)})
@@ -346,7 +346,7 @@ const PaymentModalContent: React.FC<Omit<PaymentModalProps, 'isOpen'>> = ({
             <button
               onClick={handleSinglePaymentSubmit}
               disabled={selectedMethod === 'CASH' && tenderedNumeric < total}
-              className="px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-emerald-950 transition"
+              className="px-8 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-emerald-950 transition"
             >
               <Check className="w-5 h-5" />
               Complete Sale & Print Receipt ({currencySymbol}{total.toFixed(2)})

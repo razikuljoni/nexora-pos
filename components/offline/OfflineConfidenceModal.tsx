@@ -117,7 +117,7 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
               <div className={`font-semibold text-base ${status.isOnline ? 'text-emerald-400' : 'text-amber-400'}`}>
                 {status.isOnline ? 'Connected' : 'Disconnected'}
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
+              <div className="text-[11px] text-slate-400 mt-0.5">
                 {status.isSimulatedOffline ? 'Simulated Offline Test' : 'Real Hardware Link'}
               </div>
             </div>
@@ -131,7 +131,7 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 Healthy
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">IndexedDB / Dexie</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">IndexedDB / Dexie</div>
             </div>
 
             <div className="bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-xl">
@@ -142,7 +142,7 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
               <div className={`font-semibold text-base ${status.pendingCount > 0 ? 'text-amber-400' : 'text-slate-300'}`}>
                 {status.pendingCount} Records
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Held on this device</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Held on this device</div>
             </div>
 
             <div className="bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-xl">
@@ -153,7 +153,7 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
               <div className="font-semibold text-xs text-slate-200 mt-1 truncate">
                 Not configured
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Stored on this device only</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Stored on this device only</div>
             </div>
           </div>
 
@@ -236,7 +236,7 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
               <button
                 onClick={handleManualSync}
                 disabled={status.isSyncing || !status.isOnline}
-                className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-xs font-medium flex items-center gap-1.5 transition"
+                className="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white text-xs font-medium flex items-center gap-1.5 transition"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${status.isSyncing ? 'animate-spin' : ''}`} />
                 Refresh Local Records
@@ -273,7 +273,7 @@ export const OfflineConfidenceModal: React.FC<OfflineConfidenceModalProps> = ({ 
 
         {/* Modal Footer */}
         <div className="flex items-center justify-between px-6 py-4 border-t border-slate-800 bg-slate-950/60">
-          <div className="text-xs text-slate-500 font-mono">
+          <div className="text-xs text-slate-400 font-mono">
             Terminal: REG-01 | Protocol: v2.4-LOCAL
           </div>
           <button

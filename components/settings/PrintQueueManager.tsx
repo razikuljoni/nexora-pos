@@ -431,7 +431,7 @@ AUDIT STATUS:           BALANCED
               type="button"
               onClick={handleRetryAllFailed}
               disabled={isRetryingAll}
-              className="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg shadow-rose-950"
+              className="px-3 py-2 rounded-xl bg-rose-700 hover:bg-rose-500 disabled:opacity-50 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg shadow-rose-950"
             >
               <RotateCw className={`w-3.5 h-3.5 ${isRetryingAll ? 'animate-spin' : ''}`} />
               <span>{isRetryingAll ? 'Retrying...' : `Retry All Failed (${summary.failed})`}</span>
@@ -508,7 +508,7 @@ AUDIT STATUS:           BALANCED
           <div className="p-8 text-center rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-2">
             <Printer className="w-8 h-8 text-slate-600 mx-auto" />
             <div className="text-xs font-semibold text-slate-300">No print jobs found</div>
-            <p className="text-[11px] text-slate-500 max-w-sm mx-auto">
+            <p className="text-[11px] text-slate-400 max-w-sm mx-auto">
               {searchQuery || statusFilter !== 'ALL' || typeFilter !== 'ALL'
                 ? 'Try adjusting your search or active filter tabs.'
                 : 'The print spooler queue is currently empty. Jobs sent from checkout receipts or shift Z-reports will appear here.'}
@@ -567,7 +567,7 @@ AUDIT STATUS:           BALANCED
                         <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-800 text-slate-300">
                           {job.type}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-500">
+                        <span className="text-[10px] font-mono text-slate-400">
                           {job.paperWidth}
                         </span>
                       </div>
@@ -623,7 +623,7 @@ AUDIT STATUS:           BALANCED
                         type="button"
                         onClick={() => handleRetrySingle(job)}
                         disabled={isRetryingThis}
-                        className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-sky-950"
+                        className="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 disabled:opacity-50 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-sky-950"
                       >
                         <RotateCw className={`w-3.5 h-3.5 ${isRetryingThis ? 'animate-spin' : ''}`} />
                         <span>{isRetryingThis ? 'Retrying...' : 'Retry'}</span>
@@ -634,7 +634,7 @@ AUDIT STATUS:           BALANCED
                     <button
                       type="button"
                       onClick={() => handleDeleteJob(job.id, job.title)}
-                      className="p-1.5 rounded-lg hover:bg-rose-500/10 text-slate-500 hover:text-rose-400 transition"
+                      className="p-1.5 rounded-lg hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 transition"
                       title="Delete from spooler"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

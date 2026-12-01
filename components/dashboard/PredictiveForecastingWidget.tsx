@@ -657,7 +657,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
               type="button"
               disabled={isSubmittingAction || summaryKPIs.criticalCount + summaryKPIs.outOfStockCount === 0}
               onClick={handleBatchRestockCritical}
-              className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-rose-950 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-500 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-rose-950 cursor-pointer"
             >
               <Zap className="w-3.5 h-3.5" />
               <span>Restock All Critical ({summaryKPIs.outOfStockCount + summaryKPIs.criticalCount})</span>
@@ -671,7 +671,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                 sound.playClick();
                 setIsPoModalOpen(true);
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-emerald-950 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-500 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-bold flex items-center gap-1.5 transition shadow-md shadow-emerald-950 cursor-pointer"
             >
               <Truck className="w-3.5 h-3.5" />
               <span>Generate PO ({summaryKPIs.totalRecommendedUnits} Units)</span>
@@ -698,7 +698,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                   }}
                   className={`py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
                     horizonDays === days
-                      ? 'bg-sky-500 text-white shadow-xs'
+                      ? 'bg-sky-700 text-white shadow-xs'
                       : 'bg-slate-800/60 text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -747,7 +747,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                   }}
                   className={`py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
                     leadTimeDays === d
-                      ? 'bg-emerald-600 text-white shadow-xs'
+                      ? 'bg-emerald-700 text-white shadow-xs'
                       : 'bg-slate-800/60 text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -796,7 +796,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
           <div className="text-xl font-black font-mono text-sky-400 mt-1">
             {summaryKPIs.totalRecommendedUnits} <span className="text-xs font-normal text-slate-400">units</span>
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Across {summaryKPIs.actionableCount} SKU items</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Across {summaryKPIs.actionableCount} SKU items</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
@@ -807,7 +807,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
           <div className="text-xl font-black font-mono text-emerald-400 mt-1">
             {currentLocation.currencySymbol}{summaryKPIs.totalPoCapital.toFixed(2)}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Total wholesale procurement value</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Total wholesale procurement value</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
@@ -818,7 +818,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
           <div className="text-xl font-black font-mono text-amber-300 mt-1">
             {currentLocation.currencySymbol}{summaryKPIs.totalAtRiskRevenue.toFixed(2)}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Protected retail gross turnover</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Protected retail gross turnover</div>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 shadow-sm">
@@ -829,7 +829,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
           <div className="text-xl font-black font-mono text-rose-400 mt-1">
             {summaryKPIs.outOfStockCount + summaryKPIs.criticalCount} <span className="text-xs font-normal text-slate-400">critical</span>
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">
+          <div className="text-[10px] text-slate-400 mt-0.5">
             {summaryKPIs.outOfStockCount} zero stock, {summaryKPIs.criticalCount} &lt; {leadTimeDays}d runway
           </div>
         </div>
@@ -846,7 +846,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
             }}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
               selectedUrgency === 'ACTIONABLE'
-                ? 'bg-sky-500 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
             }`}
           >
@@ -861,7 +861,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
             }}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
               selectedUrgency === 'OUT_OF_STOCK'
-                ? 'bg-rose-600 text-white shadow-xs'
+                ? 'bg-rose-700 text-white shadow-xs'
                 : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
             }`}
           >
@@ -876,7 +876,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
             }}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
               selectedUrgency === 'CRITICAL'
-                ? 'bg-amber-600 text-white shadow-xs'
+                ? 'bg-amber-700 text-white shadow-xs'
                 : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
             }`}
           >
@@ -923,7 +923,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
             <label htmlFor="forecast-search" className="sr-only">
               Search forecast by SKU or product name
             </label>
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               id="forecast-search"
               type="text"
@@ -941,7 +941,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
         {/* Mobile Cards (< lg) */}
         <div className="lg:hidden divide-y divide-slate-800/80">
           {filteredForecastItems.length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">
+            <div className="p-8 text-center text-xs text-slate-400">
               No items match your filter criteria.
             </div>
           ) : (
@@ -977,7 +977,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                       <span className={item.currentStock <= item.minStock ? 'text-rose-400' : 'text-slate-200'}>
                         {item.currentStock}
                       </span>
-                      <span className="text-slate-500 font-normal"> / {item.minStock}</span>
+                      <span className="text-slate-400 font-normal"> / {item.minStock}</span>
                     </div>
                   </div>
 
@@ -1002,7 +1002,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                     <span className="font-mono font-bold text-sky-400 text-sm">
                       +{item.suggestedReorderQty} units
                     </span>
-                    <span className="text-[10px] text-slate-500 ml-1.5">
+                    <span className="text-[10px] text-slate-400 ml-1.5">
                       ({currentLocation.currencySymbol}{item.estimatedPoCost.toFixed(2)})
                     </span>
                   </div>
@@ -1024,7 +1024,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                       type="button"
                       disabled={isSubmittingAction}
                       onClick={() => handleQuickRestockItem(item)}
-                      className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1 transition shadow-xs cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1 transition shadow-xs cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Restock</span>
@@ -1055,7 +1055,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
             <tbody className="divide-y divide-slate-800/60">
               {filteredForecastItems.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-8 text-center text-slate-500">
+                  <td colSpan={9} className="py-8 text-center text-slate-400">
                     No items matching your filter criteria.
                   </td>
                 </tr>
@@ -1075,7 +1075,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                       <span className={`font-bold ${item.currentStock <= item.minStock ? 'text-rose-400' : 'text-slate-200'}`}>
                         {item.currentStock}
                       </span>
-                      <span className="text-slate-500"> / {item.minStock}</span>
+                      <span className="text-slate-400"> / {item.minStock}</span>
                     </td>
 
                     <td className="py-3 px-3 text-center font-mono">
@@ -1142,7 +1142,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                           }}
                           className="w-16 bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-0.5 text-right font-mono text-xs text-sky-400 font-bold focus:outline-none focus:border-sky-500"
                         />
-                        <span className="text-[10px] text-slate-500">units</span>
+                        <span className="text-[10px] text-slate-400">units</span>
                       </div>
                     </td>
 
@@ -1168,7 +1168,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                           type="button"
                           disabled={isSubmittingAction}
                           onClick={() => handleQuickRestockItem(item)}
-                          className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1 shadow-xs cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1 shadow-xs cursor-pointer"
                           title={`Apply restock of +${item.suggestedReorderQty} units`}
                         >
                           <Plus className="w-3 h-3" />
@@ -1324,7 +1324,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                   await handleQuickRestockItem(activeSimulationItem);
                   setActiveSimulationItem(null);
                 }}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-950 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-950 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Apply Restock (+{activeSimulationItem.suggestedReorderQty} Units)</span>
@@ -1392,7 +1392,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                     <div key={item.product.id} className="py-1.5 flex items-center justify-between text-[11px]">
                       <div className="truncate max-w-[240px]">
                         <span className="text-white font-medium">{item.product.name}</span>
-                        <span className="text-slate-500 ml-1 font-mono">({item.product.sku})</span>
+                        <span className="text-slate-400 ml-1 font-mono">({item.product.sku})</span>
                       </div>
                       <div className="font-mono text-right">
                         <span className="text-sky-400 font-bold">+{item.suggestedReorderQty}</span>
@@ -1431,7 +1431,7 @@ export const PredictiveForecastingWidget: React.FC<PredictiveForecastingWidgetPr
                 type="button"
                 disabled={isSubmittingAction}
                 onClick={handleCreatePurchaseOrder}
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-950 cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-950 cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Submit Official PO</span>

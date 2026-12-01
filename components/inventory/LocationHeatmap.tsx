@@ -332,7 +332,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
 
   if (!isMounted) {
     return (
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 min-h-[300px] flex items-center justify-center text-slate-500 text-xs">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 min-h-[300px] flex items-center justify-center text-slate-400 text-xs">
         Loading cross-location stock consumption heatmap...
       </div>
     );
@@ -375,7 +375,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
                 viewMode === 'heatmap'
-                  ? 'bg-amber-600 text-white shadow-xs'
+                  ? 'bg-amber-700 text-white shadow-xs'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -389,7 +389,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
                 viewMode === 'comparison'
-                  ? 'bg-sky-600 text-white shadow-xs'
+                  ? 'bg-sky-700 text-white shadow-xs'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -491,7 +491,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
           <div className="text-sm font-bold text-white mt-1 truncate">
             {topProduct?.name || 'All-Store Catalog'}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5 font-mono">
+          <div className="text-[11px] text-slate-400 mt-0.5 font-mono">
             SKU: {topProduct?.sku || 'N/A'}
           </div>
         </div>
@@ -505,7 +505,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
           <div className="text-sm font-bold text-sky-300 mt-1 truncate">
             {topLocation}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-[11px] text-slate-400 mt-0.5">
             Leading consumer across stores
           </div>
         </div>
@@ -519,7 +519,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
           <div className="text-base font-black font-mono text-emerald-400 mt-1">
             {totalNetworkUnits} <span className="text-xs font-normal text-slate-400">units moved</span>
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-[11px] text-slate-400 mt-0.5">
             Across {activeLocations.length} store locations
           </div>
         </div>
@@ -544,7 +544,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
               <div className="text-xs font-semibold text-emerald-400 mt-1">
                 Healthy Stock Parity
               </div>
-              <div className="text-[10px] text-slate-500">
+              <div className="text-[10px] text-slate-400">
                 No high-burn stockouts detected
               </div>
             </div>
@@ -562,7 +562,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
             }}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition shrink-0 ${
               selectedCategory === 'ALL'
-                ? 'bg-sky-600 text-white'
+                ? 'bg-sky-700 text-white'
                 : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
             }`}
           >
@@ -577,7 +577,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
               }}
               className={`px-3 py-1 rounded-lg text-xs font-semibold transition shrink-0 ${
                 selectedCategory === c.id
-                  ? 'bg-sky-600 text-white'
+                  ? 'bg-sky-700 text-white'
                   : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
               }`}
             >
@@ -599,7 +599,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
               className={`px-2 py-0.5 rounded text-[11px] font-mono transition ${
                 productLimit === n
                   ? 'bg-slate-700 text-white font-bold'
-                  : 'bg-slate-950 text-slate-500 hover:text-slate-300 border border-slate-800'
+                  : 'bg-slate-950 text-slate-400 hover:text-slate-300 border border-slate-800'
               }`}
             >
               {n}
@@ -644,7 +644,7 @@ export const LocationHeatmap: React.FC<LocationHeatmapProps> = ({
                           <div className="text-xs font-bold text-white truncate" title={firstCell.productName}>
                             {firstCell.productName}
                           </div>
-                          <div className="text-[10px] font-mono text-slate-500 flex items-center gap-1">
+                          <div className="text-[10px] font-mono text-slate-400 flex items-center gap-1">
                             <span>{firstCell.sku}</span>
                             <span>•</span>
                             <span className={firstCell.stockQuantity <= firstCell.minStockLevel ? 'text-amber-400' : 'text-slate-400'}>

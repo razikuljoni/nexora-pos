@@ -116,7 +116,7 @@ export const SalesVolumeChart: React.FC<SalesVolumeChartProps> = ({
 
   if (!isMounted) {
     return (
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl min-h-[260px] flex items-center justify-center text-slate-500 text-xs">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl min-h-[260px] flex items-center justify-center text-slate-400 text-xs">
         Loading 7-day sales overview...
       </div>
     );
@@ -152,7 +152,7 @@ export const SalesVolumeChart: React.FC<SalesVolumeChartProps> = ({
             onClick={() => setMetricMode('both')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${
               metricMode === 'both'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -162,7 +162,7 @@ export const SalesVolumeChart: React.FC<SalesVolumeChartProps> = ({
             onClick={() => setMetricMode('revenue')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${
               metricMode === 'revenue'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -172,7 +172,7 @@ export const SalesVolumeChart: React.FC<SalesVolumeChartProps> = ({
             onClick={() => setMetricMode('orders')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${
               metricMode === 'orders'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-emerald-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -192,7 +192,7 @@ export const SalesVolumeChart: React.FC<SalesVolumeChartProps> = ({
           <div className="text-lg font-black font-mono text-white mt-0.5">
             {currencySymbol}{totalRevenue7d.toFixed(2)}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Net completed sales</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Net completed sales</div>
         </div>
 
         {/* 7-Day Orders */}
@@ -204,7 +204,7 @@ export const SalesVolumeChart: React.FC<SalesVolumeChartProps> = ({
           <div className="text-lg font-black font-mono text-emerald-400 mt-0.5">
             {totalOrders7d} <span className="text-xs font-normal text-slate-400">orders</span>
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Total transactions</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Total transactions</div>
         </div>
 
         {/* Daily Average */}
@@ -216,7 +216,7 @@ export const SalesVolumeChart: React.FC<SalesVolumeChartProps> = ({
           <div className="text-lg font-black font-mono text-amber-300 mt-0.5">
             {currencySymbol}{avgDailySales.toFixed(2)}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Average revenue / day</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Average revenue / day</div>
         </div>
 
         {/* Peak Day */}
@@ -228,7 +228,7 @@ export const SalesVolumeChart: React.FC<SalesVolumeChartProps> = ({
           <div className="text-lg font-black font-mono text-purple-300 mt-0.5 truncate">
             {peakDay?.dayLabel || 'N/A'}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5 font-mono">
+          <div className="text-[10px] text-slate-400 mt-0.5 font-mono">
             {peakDay ? `${currencySymbol}${peakDay.totalSales.toFixed(2)} (${peakDay.ordersCount} orders)` : 'No activity'}
           </div>
         </div>

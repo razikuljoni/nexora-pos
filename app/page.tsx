@@ -522,7 +522,7 @@ export default function NexoraPOSApp() {
           <button
             type="submit"
             disabled={pinInput.length === 0}
-            className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-40 text-white text-xs font-bold"
+            className="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 disabled:opacity-40 text-white text-xs font-bold"
           >
             {currentUser ? 'Confirm Switch' : 'Unlock'}
           </button>
@@ -536,7 +536,7 @@ export default function NexoraPOSApp() {
       <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-300 p-4">
         <div className="w-10 h-10 border-4 border-sky-500 border-t-transparent rounded-full animate-spin mb-4" />
         <div className="font-bold text-sm text-white">Initializing NEXORA Offline Engine...</div>
-        <p className="text-xs text-slate-500 mt-1">Mounting IndexedDB and local business state</p>
+        <p className="text-xs text-slate-400 mt-1">Mounting IndexedDB and local business state</p>
         {pinChallengeModal}
       </div>
     );
@@ -582,7 +582,7 @@ export default function NexoraPOSApp() {
             ))}
           </div>
 
-          <p className="text-[10px] text-slate-500 text-center">
+          <p className="text-[10px] text-slate-400 text-center">
             Data is stored on this device only.
           </p>
         </div>
@@ -687,7 +687,7 @@ export default function NexoraPOSApp() {
             }}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
               activeTab === 'checkout'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -702,7 +702,7 @@ export default function NexoraPOSApp() {
             }}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
               activeTab === 'shifts'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -717,7 +717,7 @@ export default function NexoraPOSApp() {
             }}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
               activeTab === 'inventory'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -732,7 +732,7 @@ export default function NexoraPOSApp() {
             }}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
               activeTab === 'orders'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -747,7 +747,7 @@ export default function NexoraPOSApp() {
             }}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
               activeTab === 'dashboard'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -762,7 +762,7 @@ export default function NexoraPOSApp() {
             }}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition ${
               activeTab === 'settings'
-                ? 'bg-sky-600 text-white shadow-xs'
+                ? 'bg-sky-700 text-white shadow-xs'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -824,7 +824,7 @@ export default function NexoraPOSApp() {
           <div className="relative">
             <ShoppingBag className="w-4 h-4" />
             {cartItemsCount > 0 && (
-              <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 text-[9px] font-black text-white flex items-center justify-center">
+              <span className="absolute -top-1 -right-1.5 w-3.5 h-3.5 rounded-full bg-sky-700 text-[9px] font-black text-white flex items-center justify-center">
                 {cartItemsCount}
               </span>
             )}

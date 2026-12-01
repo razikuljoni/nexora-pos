@@ -173,7 +173,7 @@ export const QuickActionsFloatingMenu: React.FC<QuickActionsFloatingMenuProps> =
                 className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition ${
                   canHoldOrder
                     ? 'bg-slate-950/70 hover:bg-amber-500/10 border-slate-800 hover:border-amber-500/30 text-white cursor-pointer group'
-                    : 'bg-slate-950/30 border-slate-800/40 text-slate-500 opacity-60 cursor-not-allowed'
+                    : 'bg-slate-950/30 border-slate-800/40 text-slate-400 opacity-60 cursor-not-allowed'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -201,7 +201,7 @@ export const QuickActionsFloatingMenu: React.FC<QuickActionsFloatingMenuProps> =
                   </div>
                 </div>
 
-                <div className="text-slate-500 group-hover:text-amber-400 transition">
+                <div className="text-slate-400 group-hover:text-amber-400 transition">
                   <ChevronRight className="w-4 h-4" />
                 </div>
               </button>
@@ -251,7 +251,7 @@ export const QuickActionsFloatingMenu: React.FC<QuickActionsFloatingMenuProps> =
                 </div>
               </div>
 
-              <div className="text-slate-500 group-hover:text-sky-400 transition">
+              <div className="text-slate-400 group-hover:text-sky-400 transition">
                 <ChevronRight className="w-4 h-4" />
               </div>
             </button>
@@ -281,7 +281,7 @@ export const QuickActionsFloatingMenu: React.FC<QuickActionsFloatingMenuProps> =
                 </div>
               </div>
 
-              <div className="text-slate-500 group-hover:text-rose-400 transition">
+              <div className="text-slate-400 group-hover:text-rose-400 transition">
                 <ChevronRight className="w-4 h-4" />
               </div>
             </button>
@@ -299,7 +299,7 @@ export const QuickActionsFloatingMenu: React.FC<QuickActionsFloatingMenuProps> =
                 <Barcode className="w-4 h-4 text-purple-400 shrink-0" />
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold truncate">Scanner</div>
-                  <div className="text-[9px] text-slate-500 font-mono">F3</div>
+                  <div className="text-[9px] text-slate-400 font-mono">F3</div>
                 </div>
               </button>
 
@@ -316,7 +316,7 @@ export const QuickActionsFloatingMenu: React.FC<QuickActionsFloatingMenuProps> =
                 <Coins className="w-4 h-4 text-emerald-400 shrink-0" />
                 <div className="min-w-0">
                   <div className="text-[11px] font-bold truncate">No-Sale Kick</div>
-                  <div className="text-[9px] text-slate-500">Open Drawer</div>
+                  <div className="text-[9px] text-slate-400">Open Drawer</div>
                 </div>
               </button>
             </div>
@@ -345,7 +345,7 @@ export const QuickActionsFloatingMenu: React.FC<QuickActionsFloatingMenuProps> =
         onClick={toggleMenu}
         className={`group relative flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl transition-all duration-200 active:scale-95 ${
           isOpen
-            ? 'bg-amber-600 text-white shadow-amber-950 border border-amber-400'
+            ? 'bg-amber-700 text-white shadow-amber-950 border border-amber-400'
             : 'bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700/80 hover:border-amber-500/50 shadow-2xl backdrop-blur-md'
         }`}
         title="Quick Actions Menu (Alt+Q or F9)"

@@ -558,7 +558,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
           }}
           className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition ${
             mobileCheckoutTab === 'catalog'
-              ? 'bg-sky-600 text-white shadow-md shadow-sky-950'
+              ? 'bg-sky-700 text-white shadow-md shadow-sky-950'
               : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
           }`}
         >
@@ -573,7 +573,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
           }}
           className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition ${
             mobileCheckoutTab === 'cart'
-              ? 'bg-sky-600 text-white shadow-md shadow-sky-950'
+              ? 'bg-sky-700 text-white shadow-md shadow-sky-950'
               : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
           }`}
         >
@@ -599,7 +599,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
               <label htmlFor="checkout-product-search" className="sr-only">
                 Search products by name, SKU, or brand
               </label>
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 ref={searchInputRef}
                 id="checkout-product-search"
@@ -612,7 +612,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs"
                   aria-label="Clear search query"
                 >
                   Clear
@@ -643,7 +643,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
               }}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                 selectedCategory === 'ALL'
-                  ? 'bg-sky-600 text-white shadow-sm'
+                  ? 'bg-sky-700 text-white shadow-sm'
                   : 'bg-slate-800/80 hover:bg-slate-700 text-slate-300'
               }`}
             >
@@ -658,7 +658,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 ${
                   selectedCategory === cat.id
-                    ? 'bg-sky-600 text-white shadow-sm'
+                    ? 'bg-sky-700 text-white shadow-sm'
                     : 'bg-slate-800/60 hover:bg-slate-700 text-slate-300 border border-slate-700/50'
                 }`}
               >
@@ -672,7 +672,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
         {/* Product Grid */}
         <div className="flex-1 p-4 overflow-y-auto">
           {filteredProducts.length === 0 ? (
-            <div className="h-64 flex flex-col items-center justify-center text-slate-500 text-center space-y-2">
+            <div className="h-64 flex flex-col items-center justify-center text-slate-400 text-center space-y-2">
               <ShoppingBag className="w-10 h-10 text-slate-600 stroke-1" />
               <div className="text-sm font-medium text-slate-400">No products matching your search</div>
               <p className="text-xs max-w-xs">Try clearing search filters or scanning a valid item barcode.</p>
@@ -723,7 +723,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                         </div>
                       ) : (
                         <div className="flex items-start justify-between gap-1 mb-1.5">
-                          <span className="text-[10px] font-mono font-semibold text-slate-500 group-hover:text-sky-400">
+                          <span className="text-[10px] font-mono font-semibold text-slate-400 group-hover:text-sky-400">
                             {prod.sku}
                           </span>
                           {hasModifiers ? (
@@ -748,7 +748,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                         {prod.name}
                       </h3>
                       {prod.description && (
-                        <p className="text-[10px] text-slate-500 line-clamp-1 mt-1">
+                        <p className="text-[10px] text-slate-400 line-clamp-1 mt-1">
                           {prod.description}
                         </p>
                       )}
@@ -786,7 +786,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                   }}
                   className={`py-1.5 rounded-lg uppercase tracking-wider transition ${
                     orderType === type
-                      ? 'bg-sky-600 text-white shadow-xs'
+                      ? 'bg-sky-700 text-white shadow-xs'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -836,7 +836,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                 sound.playClick();
                 setIsHeldDrawerOpen(true);
               }}
-              className="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 font-semibold"
+              className="min-h-6 px-2 py-1.5 text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 font-semibold"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>Held ({heldOrders.length})</span>
@@ -847,10 +847,10 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
         {/* Cart Items List */}
         <div className="flex-1 p-3.5 overflow-y-auto space-y-2">
           {cartItems.length === 0 ? (
-            <div className="h-48 flex flex-col items-center justify-center text-slate-500 text-center space-y-2">
+            <div className="h-48 flex flex-col items-center justify-center text-slate-400 text-center space-y-2">
               <ShoppingBag className="w-9 h-9 text-slate-600 stroke-1" />
               <div className="text-xs font-semibold text-slate-400">Cart is empty</div>
-              <p className="text-[11px] text-slate-500 max-w-[200px]">
+              <p className="text-[11px] text-slate-400 max-w-[200px]">
                 Scan a barcode or click products from the catalog to begin.
               </p>
             </div>
@@ -920,7 +920,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                       <button
                         key={pct}
                         onClick={() => handleApplyLineDiscount(item.cartItemId, item.discountPercentage === pct ? 0 : pct)}
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold transition ${
+                        className={`min-h-6 min-w-6 px-2 py-1.5 rounded text-[11px] font-mono font-semibold transition ${
                           item.discountPercentage === pct
                             ? 'bg-emerald-500 text-slate-950 font-bold'
                             : 'bg-slate-800 hover:bg-slate-700 text-slate-400'
@@ -931,7 +931,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                     ))}
                     <button
                       onClick={() => handleRemoveItem(item.cartItemId)}
-                      className="p-1.5 text-slate-500 hover:text-rose-400 transition ml-1"
+                      className="p-1.5 text-slate-400 hover:text-rose-400 transition ml-1"
                       title="Remove item"
                       aria-label="Remove item"
                     >
@@ -1032,7 +1032,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                 setIsPaymentOpen(true);
               }}
               disabled={cartItems.length === 0}
-              className="col-span-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950 transition active:scale-[0.98]"
+              className="col-span-2 py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950 transition active:scale-[0.98]"
             >
               <span>CHARGE (F8)</span>
               <span className="font-mono text-xs bg-emerald-700 px-2 py-0.5 rounded-md">
@@ -1129,7 +1129,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
           >
             <div className="relative">
               <ShoppingBag className="w-5 h-5 text-sky-400" />
-              <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-sky-500 text-[10px] font-black font-mono text-white flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-sky-700 text-[10px] font-black font-mono text-white flex items-center justify-center">
                 {cartItems.reduce((acc, it) => acc + it.quantity, 0)}
               </span>
             </div>
@@ -1158,7 +1158,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                 sound.playClick();
                 setIsPaymentOpen(true);
               }}
-              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-emerald-950 transition"
+              className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-emerald-950 transition"
             >
               <span>Pay</span>
               <ArrowRight className="w-3.5 h-3.5" />
