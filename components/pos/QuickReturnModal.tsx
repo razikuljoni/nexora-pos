@@ -169,7 +169,7 @@ export const QuickReturnModal: React.FC<QuickReturnModalProps> = ({
 
       await processRefund(
         selectedSale,
-        calculatedRefundTotal,
+        returnQuantities,
         finalReason,
         currentUser.id,
         currentUser.name,

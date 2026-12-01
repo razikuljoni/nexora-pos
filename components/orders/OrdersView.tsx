@@ -95,7 +95,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
       sound.playSaleSuccess();
       await processRefund(
         selectedSale,
-        calculatedRefundTotal,
+        refundItemQuantities,
         refundReason,
         currentUser.id,
         currentUser.name,
@@ -113,7 +113,8 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
   const calculatedRefundTotal = selectedSale
     ? selectedSale.items.reduce((acc, it) => {
         const q = refundItemQuantities[it.cartItemId] || 0;
-        return acc + it.unitPrice * q;
+        const paidPerUnit = it.quantity > 0 ? it.total / it.quantity : 0;
+        return acc + paidPerUnit * q;
       }, 0)
     : 0;
 
